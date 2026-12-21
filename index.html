@@ -1,0 +1,4220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection — Multi-Platform Visual Bookmark Space</title>
+  <style>
+    /* =========================
+       Monochrome Obsidian Dark (Default) & Crisp Paper Light
+       ========================= */
+    :root,
+    html[data-theme="dark"] {
+      --bg: #0A0B0E;
+      --surface: #13151A;
+      --surface-elevated: #181B22;
+      --surface-subtle: #1D2028;
+      --ink: #FFFFFF;
+      --ink-secondary: #9CA3AF;
+      --ink-muted: #6B7280;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --rim-top: rgba(255, 255, 255, 0.14);
+      --rim-bottom: rgba(0, 0, 0, 0.50);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-ink: #E5E7EB;
+      --pill-active-bg: #FFFFFF;
+      --pill-active-ink: #0A0B0E;
+      --emboss-fill: #F4F4F6;
+      --emboss-stroke: rgba(255, 255, 255, 0.92);
+      --emboss-shadow-hi: drop-shadow(-1px -1px 0 rgba(255, 255, 255, 0.34));
+      --emboss-shadow-lo: drop-shadow(3px 5px 12px rgba(0, 0, 0, 0.72));
+      --emboss-sheen-stroke: #FFFFFF;
+      --emboss-sheen-opacity: 0.95;
+      --sheen-color: rgba(255, 255, 255, 0.15);
+      --glare-rim: rgba(255, 255, 255, 0.28);
+      --warn-bg: rgba(255, 255, 255, 0.06);
+      --warn-ink: #E5E7EB;
+      --warn-border: rgba(255, 255, 255, 0.24);
+      --status-pick-bg: rgba(255, 255, 255, 0.14);
+      --status-pick-ink: #FFFFFF;
+      --status-pick-border: rgba(255, 255, 255, 0.42);
+      --status-done-bg: #FFFFFF;
+      --status-done-ink: #0A0B0E;
+      --status-done-border: #FFFFFF;
+      --status-skip-bg: rgba(255, 255, 255, 0.03);
+      --status-skip-ink: #6B7280;
+      --status-skip-border: rgba(255, 255, 255, 0.08);
+      --bar-1: #FFFFFF;
+      --bar-2: #A1A1AA;
+      --bar-3: #52525B;
+      --bar-4: #27272A;
+      --sub-1: #F4F5F7;
+      --sub-2: #C2C7D0;
+      --sub-3: #9298A5;
+      --sub-4: #686E7B;
+      --sub-5: #454B56;
+      --sub-6: #2A2E37;
+      --ambient: rgba(255, 255, 255, 0.035);
+      --shadow-base: rgba(0, 0, 0, 0.65);
+      --backdrop: rgba(0, 0, 0, 0.72);
+      --capsule-bg: rgba(19, 21, 26, 0.72);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 7px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F5F3;
+      --surface: #FFFFFF;
+      --surface-elevated: #FCFCFB;
+      --surface-subtle: #EDEDEA;
+      --ink: #0A0B0E;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --border: rgba(10, 11, 14, 0.10);
+      --border-strong: rgba(10, 11, 14, 0.19);
+      --rim-top: rgba(255, 255, 255, 0.95);
+      --rim-bottom: rgba(10, 11, 14, 0.06);
+      --pill-bg: rgba(10, 11, 14, 0.05);
+      --pill-ink: #27272A;
+      --pill-active-bg: #0A0B0E;
+      --pill-active-ink: #FFFFFF;
+      --emboss-fill: #111216;
+      --emboss-stroke: rgba(17, 18, 22, 0.96);
+      --emboss-shadow-hi: drop-shadow(-1px -1px 0 rgba(255, 255, 255, 0.78));
+      --emboss-shadow-lo: drop-shadow(2px 4px 10px rgba(10, 11, 14, 0.22));
+      --emboss-sheen-stroke: rgba(255, 255, 255, 0.72);
+      --emboss-sheen-opacity: 0.75;
+      --sheen-color: rgba(0, 0, 0, 0.15);
+      --glare-rim: rgba(0, 0, 0, 0.28);
+      --warn-bg: rgba(10, 11, 14, 0.05);
+      --warn-ink: #18181B;
+      --warn-border: rgba(10, 11, 14, 0.24);
+      --status-pick-bg: rgba(10, 11, 14, 0.09);
+      --status-pick-ink: #0A0B0E;
+      --status-pick-border: rgba(10, 11, 14, 0.36);
+      --status-done-bg: #0A0B0E;
+      --status-done-ink: #FFFFFF;
+      --status-done-border: #0A0B0E;
+      --status-skip-bg: rgba(10, 11, 14, 0.025);
+      --status-skip-ink: #71717A;
+      --status-skip-border: rgba(10, 11, 14, 0.09);
+      --bar-1: #0A0B0E;
+      --bar-2: #52525B;
+      --bar-3: #A1A1AA;
+      --bar-4: #D4D4D8;
+      --sub-1: #111216;
+      --sub-2: #3A3F4A;
+      --sub-3: #646A76;
+      --sub-4: #8E94A0;
+      --sub-5: #B8BDC7;
+      --sub-6: #DCDFE5;
+      --ambient: rgba(10, 11, 14, 0.035);
+      --shadow-base: rgba(10, 11, 14, 0.16);
+      --backdrop: rgba(10, 11, 14, 0.48);
+      --capsule-bg: rgba(255, 255, 255, 0.76);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image: radial-gradient(760px 380px at 50% -6%, var(--ambient), transparent 72%);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .app-shell {
+      transform-origin: center top;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.32s ease;
+      will-change: transform, filter;
+    }
+
+    /* Non-blocking right slide-over drawer: keep grid sharp, clickable, and legible */
+    body.modal-open .app-shell {
+      transform: none;
+      filter: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .kcard.is-origin-hidden {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    .hero-card.is-flip-expand {
+      will-change: transform, opacity;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 220ms ease !important;
+    }
+
+    .hero-card.is-flip-collapse {
+      will-change: transform, opacity;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 240ms ease !important;
+    }
+
+    .spotlight-editor {
+      transition: opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spotlight-editor.is-detail-reveal {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 68px;
+    }
+
+    /* Header Option 1: Ultra-Minimal Single-Line Bar (Linear / Raycast style) */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 56px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .underline-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .underline-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .underline-nav .pill {
+      position: relative;
+      height: 56px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .underline-nav .pill svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .underline-nav .pill::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .underline-nav .pill:hover:not(:disabled):not(.active) {
+      color: var(--ink-secondary);
+    }
+
+    .underline-nav .pill.active {
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .underline-nav .pill.active::after {
+      transform: scaleX(1);
+    }
+
+    .underline-nav .pill:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-search {
+      position: relative;
+      width: 220px;
+      flex-shrink: 0;
+    }
+
+    .header-search .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 13.5px;
+      height: 13.5px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .header-search .search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 12px 0 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .header-search .search-input:focus {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .header-search .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .header-search:has(.search-clear.visible) .search-input {
+      padding-right: 28px;
+    }
+
+    .header-search .search-clear {
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      font-size: 12px;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .theme-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 12px;
+        padding-bottom: 10px;
+      }
+      .header-left {
+        flex: 1 1 100%;
+        gap: 12px;
+      }
+      .underline-nav .pill {
+        height: 34px;
+        padding: 0 8px;
+      }
+      .underline-nav .pill::after {
+        left: 8px;
+        right: 8px;
+      }
+      .header-right {
+        width: 100%;
+      }
+      .header-search {
+        flex: 1;
+        width: auto;
+      }
+    }
+
+    /* Overview Strip */
+    .overview {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .kpi-card.is-clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .kpi-card.is-clickable:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .kpi-card.is-active {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .dist-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dist-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dist-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dist-bar-svg {
+      display: block;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .dist-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 0;
+      padding: 3px 6px;
+      margin: -3px -6px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dist-bar-svg rect {
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .dist-bar-svg.has-selection rect:not(.is-selected) {
+      opacity: 0.2;
+    }
+
+    .dist-bar-svg rect:hover {
+      opacity: 0.85;
+    }
+
+    .legend-item:hover,
+    .legend-item.active {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .legend-item.active .legend-count {
+      color: var(--ink);
+    }
+
+
+
+    .legend-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 0;
+    }
+
+    .legend-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    /* Option 2: Cohesive Single-Row Filter Bar */
+    .opt2-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 0 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cat-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cat-cap-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      height: 28px;
+      padding: 0 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .cat-cap-tab:hover:not(.active) {
+      color: var(--ink);
+    }
+
+    .cat-cap-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--border-strong);
+    }
+
+    html[data-theme="light"] .cat-cap-tab.active {
+      background: #FFFFFF;
+      color: #111216;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(17, 18, 22, 0.12);
+    }
+
+    .opt2-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dd-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .dd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .dd-trigger:hover,
+    .dd-wrap.is-open .dd-trigger {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .dd-trigger.is-filtered {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      font-weight: 600;
+      background: var(--surface-subtle);
+    }
+
+    .dd-chevron {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: transform 160ms ease;
+    }
+
+    .dd-wrap.is-open .dd-chevron {
+      transform: rotate(180deg);
+    }
+
+    .dd-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: auto;
+      min-width: 156px;
+      padding: 5px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.24);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px) scale(0.98);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 140ms;
+    }
+
+    html[data-theme="light"] .dd-menu {
+      background: #FFFFFF;
+      border-color: rgba(17, 18, 22, 0.14);
+      box-shadow: 0 14px 32px rgba(17, 18, 22, 0.12), 0 2px 6px rgba(17, 18, 22, 0.06);
+    }
+
+    .dd-wrap.is-open .dd-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .dd-option {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 0 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .dd-option:hover {
+      background: var(--pill-bg);
+      color: var(--ink);
+    }
+
+    .dd-option.active {
+      color: var(--ink);
+      font-weight: 600;
+      background: var(--pill-bg);
+    }
+
+    .dd-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      font-size: 11.5px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .dd-count {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .opt2-export-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .opt2-export-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    @media (max-width: 720px) {
+      .opt2-bar {
+        align-items: flex-start;
+      }
+      .dd-menu {
+        right: 0;
+        left: auto;
+        transform-origin: top right;
+      }
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .row-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .row-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .pills {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .pill svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .pill:hover:not(:disabled):not(.active) {
+      color: var(--ink);
+      background: var(--pill-bg);
+    }
+
+    .pill.active {
+      background: var(--pill-bg);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .pill-count {
+      font-size: 10.5px;
+      opacity: 0.65;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .type-segmented {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 7px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .type-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .type-btn.active {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .sort-select {
+      height: 26px;
+      padding: 0 24px 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+                        linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+      background-position: calc(100% - 12px) calc(50% - 2px),
+                           calc(100% - 8px) calc(50% - 2px);
+      background-size: 4.5px 4.5px, 4.5px 4.5px;
+      background-repeat: no-repeat;
+    }
+
+    .sort-select:hover,
+    .sort-select:focus {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .strip-export-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .strip-export-btn:hover {
+      color: var(--ink);
+      background: var(--pill-bg);
+    }
+
+    .result-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* =========================
+       Single-Face 3D Parallax Card System (Atropos / cards-css style)
+       ZERO 3D flip, ZERO backface-visibility complexity, ZERO bleed-through
+       ========================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card-scene {
+      position: relative;
+      perspective: 1100px;
+      min-width: 0;
+      --sx: 0px;
+      --sy: 0px;
+    }
+
+    .card-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      box-shadow:
+        0 24px 48px -12px var(--shadow-base),
+        0 10px 20px -8px var(--shadow-base);
+      transform: translate3d(var(--sx), var(--sy), 0);
+      transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-scene.is-active::before {
+      will-change: transform, opacity;
+      opacity: 1;
+      transition: opacity 0.2s ease, transform 0.09s ease-out;
+    }
+
+    .kcard {
+      --rx: 0deg;
+      --ry: 0deg;
+      --px: 50%;
+      --py: 50%;
+      --pbg-x: 0px;
+      --pbg-y: 0px;
+      --pfg-x: 0px;
+      --pfg-y: 0px;
+      --sx: 0px;
+      --sy: 12px;
+      --scale: 1;
+      --active: 0;
+
+      position: relative;
+      height: 100%;
+      min-height: 244px;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px 18px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      overflow: hidden;
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scale));
+      z-index: 1;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.22s ease;
+      box-shadow:
+        0 12px 34px -14px var(--shadow-base),
+        0 6px 14px -8px var(--shadow-base),
+        inset 1px 1px 0 var(--rim-top),
+        inset -1px -1px 0 var(--rim-bottom);
+    }
+
+    .kcard.is-active {
+      will-change: transform;
+      transition: transform 0.09s ease-out,
+                  border-color 0.2s ease;
+      border-color: var(--border-strong);
+    }
+
+    .kcard:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .kcard.is-picked {
+      border-color: var(--status-pick-border);
+    }
+
+    .kcard.is-done {
+      border-color: var(--border-strong);
+    }
+
+    .kcard.is-skipped {
+      opacity: 0.62;
+    }
+
+    /* Layer 0.5: Option A — Single Oversized Corner Blind-Embossed Motif */
+    .corner-mark-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .corner-mark,
+    .corner-mark-sheen {
+      position: absolute;
+      right: -26px;
+      bottom: -30px;
+      width: 148px;
+      height: 148px;
+      pointer-events: none;
+      transform-origin: center center;
+      transform: rotate(-14deg) translate3d(var(--pbg-x), var(--pbg-y), 0);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .corner-mark svg,
+    .corner-mark-sheen svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* GPU-composited radial ambient glow layer behind corner emblem (replaces SVG filter repaints) */
+    .corner-mark-layer::after {
+      content: "";
+      position: absolute;
+      right: -54px;
+      bottom: -58px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      transform: translate3d(var(--pbg-x), var(--pbg-y), 0);
+      transition: opacity 260ms ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-card .corner-mark-layer::after {
+      right: -76px;
+      bottom: -80px;
+      width: 316px;
+      height: 316px;
+    }
+
+    .corner-mark,
+    .corner-mark-sheen {
+      z-index: 1;
+    }
+
+    .corner-mark path,
+    .corner-mark rect {
+      fill: var(--emboss-fill);
+      stroke: var(--emboss-stroke);
+      stroke-width: 0.72;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Light-reactive cool-white metallic rim sheen catching cursor light along engraved bevel edges */
+    .corner-mark-sheen {
+      opacity: calc(var(--active) * var(--emboss-sheen-opacity));
+      -webkit-mask-image: radial-gradient(
+        220px circle at var(--px) var(--py),
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.65) 38%,
+        rgba(0, 0, 0, 0) 78%
+      );
+      mask-image: radial-gradient(
+        220px circle at var(--px) var(--py),
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.65) 38%,
+        rgba(0, 0, 0, 0) 78%
+      );
+    }
+
+    .corner-mark-sheen path,
+    .corner-mark-sheen rect {
+      fill: none;
+      stroke: var(--emboss-sheen-stroke);
+      stroke-width: 0.9;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .kcard.is-active .corner-mark,
+    .kcard.is-active .corner-mark-sheen,
+    .hero-card.is-active .corner-mark,
+    .hero-card.is-active .corner-mark-sheen {
+      transition: transform 0.09s ease-out, opacity 0.24s ease;
+    }
+
+    /* Spotlight Hero Card proportional scale */
+    .hero-card .corner-mark,
+    .hero-card .corner-mark-sheen {
+      right: -38px;
+      bottom: -42px;
+      width: 216px;
+      height: 216px;
+      transform: rotate(-13deg) translate3d(var(--pbg-x), var(--pbg-y), 0);
+    }
+
+    /* Platform-keyed visibility hooks (unified monochrome surface) */
+    .kcard[data-platform="douyin"] .corner-mark,
+    .kcard[data-platform="x"] .corner-mark,
+    .kcard[data-platform="youtube"] .corner-mark,
+    .hero-card[data-platform="douyin"] .corner-mark,
+    .hero-card[data-platform="x"] .corner-mark,
+    .hero-card[data-platform="youtube"] .corner-mark {
+      display: block;
+    }
+
+
+    /* Smooth hover-reveal official brand colors (size, position & tilt untouched) */
+    .corner-mark {
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .corner-mark path,
+    .corner-mark rect {
+      transition: fill 260ms ease, stroke 260ms ease, opacity 260ms ease;
+    }
+
+    .corner-mark path.yt-play-hover {
+      fill: #FFFFFF;
+      stroke: none;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+
+    .corner-mark-sheen path.yt-play-hover {
+      fill: none;
+      stroke: none;
+      opacity: 0;
+    }
+
+    /* Douyin: 3 crisp hard-edged solid SVG RGB split-channel layers (zero blur) */
+    .corner-mark path.dy-cyan,
+    .corner-mark path.dy-red {
+      stroke: none;
+      opacity: 0;
+      transform: translate(0, 0);
+      transition: transform 260ms ease, opacity 260ms ease;
+    }
+
+    .corner-mark path.dy-cyan {
+      fill: #25F4EE;
+    }
+
+    .corner-mark path.dy-red {
+      fill: #FE2C55;
+    }
+
+    .corner-mark-sheen path.dy-cyan,
+    .corner-mark-sheen path.dy-red {
+      fill: none;
+      stroke: none;
+      opacity: 0;
+    }
+
+    /* X: Direction B — Official monochrome inverted rounded-square badge on hover */
+    .corner-mark rect.x-badge-bg {
+      fill: #FFFFFF;
+      stroke: none;
+      opacity: 0;
+      transform-origin: 12px 12px;
+      transform: scale(0.86);
+      transition: opacity 260ms ease, transform 260ms ease, fill 260ms ease;
+    }
+
+    .corner-mark path.x-mark-core {
+      transform-origin: 12px 12px;
+      transform: scale(1);
+      transition: fill 260ms ease, stroke 260ms ease, transform 260ms ease;
+    }
+
+    .corner-mark-sheen rect.x-badge-bg {
+      fill: none;
+      stroke: none;
+      opacity: 0;
+    }
+
+    .kcard.is-active .corner-mark,
+    .hero-card.is-active .corner-mark {
+      will-change: transform;
+    }
+
+    /* Gate hover-driven visual/color/transform rules for pointer devices to avoid sticky touch hover */
+    @media (hover: hover) and (pointer: fine) {
+      .kcard:hover .corner-mark,
+      .hero-card:hover .corner-mark {
+        will-change: transform;
+      }
+
+      /* YouTube: Official #FF0033 + pure #FFFFFF center play triangle + ambient crimson glow (no SVG filter) */
+      .kcard[data-platform="youtube"]:hover .corner-mark-layer::after,
+      .hero-card[data-platform="youtube"]:hover .corner-mark-layer::after {
+        background: radial-gradient(circle, rgba(255, 0, 51, 0.26) 0%, rgba(255, 0, 51, 0.08) 46%, transparent 72%);
+        opacity: 1;
+      }
+
+      .kcard[data-platform="youtube"]:hover .corner-mark path.yt-body,
+      .hero-card[data-platform="youtube"]:hover .corner-mark path.yt-body {
+        fill: #FF0033;
+        stroke: rgba(255, 0, 51, 0.35);
+      }
+
+      .kcard[data-platform="youtube"]:hover .corner-mark path.yt-play-hover,
+      .hero-card[data-platform="youtube"]:hover .corner-mark path.yt-play-hover {
+        opacity: 1;
+        fill: #FFFFFF;
+      }
+
+      .kcard[data-platform="douyin"]:hover .corner-mark-layer::after,
+      .hero-card[data-platform="douyin"]:hover .corner-mark-layer::after {
+        background:
+          radial-gradient(circle at 42% 44%, rgba(37, 244, 238, 0.14) 0%, transparent 56%),
+          radial-gradient(circle at 58% 56%, rgba(254, 44, 85, 0.14) 0%, transparent 56%);
+        opacity: 1;
+      }
+
+      .kcard[data-platform="douyin"]:hover .corner-mark path.dy-cyan,
+      .hero-card[data-platform="douyin"]:hover .corner-mark path.dy-cyan {
+        fill: #25F4EE;
+        opacity: 1;
+        transform: translate(-0.95px, -0.75px);
+      }
+
+      .kcard[data-platform="douyin"]:hover .corner-mark path.dy-red,
+      .hero-card[data-platform="douyin"]:hover .corner-mark path.dy-red {
+        fill: #FE2C55;
+        opacity: 1;
+        transform: translate(0.95px, 0.75px);
+      }
+
+      .kcard[data-platform="douyin"]:hover .corner-mark path.dy-core,
+      .hero-card[data-platform="douyin"]:hover .corner-mark path.dy-core {
+        fill: #FFFFFF;
+        stroke: rgba(255, 255, 255, 0.22);
+      }
+
+      html[data-theme="light"] .kcard[data-platform="douyin"]:hover .corner-mark path.dy-core,
+      html[data-theme="light"] .hero-card[data-platform="douyin"]:hover .corner-mark path.dy-core {
+        fill: #000000;
+        stroke: rgba(0, 0, 0, 0.16);
+      }
+
+      .kcard[data-platform="x"]:hover .corner-mark-sheen,
+      .hero-card[data-platform="x"]:hover .corner-mark-sheen {
+        opacity: 0;
+      }
+
+      .kcard[data-platform="x"]:hover .corner-mark-layer::after,
+      .hero-card[data-platform="x"]:hover .corner-mark-layer::after {
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 72%);
+        opacity: 1;
+      }
+
+      .kcard[data-platform="x"]:hover .corner-mark rect.x-badge-bg,
+      .hero-card[data-platform="x"]:hover .corner-mark rect.x-badge-bg {
+        fill: #FFFFFF;
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .kcard[data-platform="x"]:hover .corner-mark path.x-mark-core,
+      .hero-card[data-platform="x"]:hover .corner-mark path.x-mark-core {
+        fill: #000000;
+        stroke: none;
+        transform: scale(0.68);
+      }
+
+      html[data-theme="light"] .kcard[data-platform="x"]:hover .corner-mark-layer::after,
+      html[data-theme="light"] .hero-card[data-platform="x"]:hover .corner-mark-layer::after {
+        background: radial-gradient(circle, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.04) 48%, transparent 72%);
+        opacity: 1;
+      }
+
+      html[data-theme="light"] .kcard[data-platform="x"]:hover .corner-mark rect.x-badge-bg,
+      html[data-theme="light"] .hero-card[data-platform="x"]:hover .corner-mark rect.x-badge-bg {
+        fill: #000000;
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      html[data-theme="light"] .kcard[data-platform="x"]:hover .corner-mark path.x-mark-core,
+      html[data-theme="light"] .hero-card[data-platform="x"]:hover .corner-mark path.x-mark-core {
+        fill: #FFFFFF;
+        stroke: none;
+        transform: scale(0.68);
+      }
+    }
+
+    /* Layer 3: Pointer-Tracking Specular Sheen / Glare */
+    .kcard-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        280px circle at var(--px) var(--py),
+        var(--sheen-color),
+        transparent 62%
+      );
+      opacity: var(--active);
+      transition: opacity 0.35s ease;
+      z-index: 3;
+    }
+
+    /* Subtle moving rim highlight */
+    .kcard-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px var(--glare-rim);
+      opacity: var(--active);
+      transition: opacity 0.3s ease;
+      z-index: 4;
+    }
+
+    /* Layer 1 (mid) & Layer 2 (elevated foreground) */
+    .kcard-layer-mid {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kcard-layer-fg {
+      position: relative;
+      z-index: 6;
+      transform: translate3d(var(--pfg-x), var(--pfg-y), 0);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kcard.is-active .kcard-layer-fg {
+      transition: transform 0.09s ease-out;
+    }
+
+    /* Single-Face Card Rows */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .card-pub-date {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+    }
+
+    .badge-platform {
+      font-weight: 600;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: filter 0.2s ease;
+    }
+
+    .badge-platform svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    /* Ultra-subtle monochrome hover glint on Douyin icon only */
+    .kcard:hover .badge-platform .dy-icon {
+      filter: drop-shadow(-0.8px -0.5px 0 rgba(37, 244, 238, 0.55))
+              drop-shadow(0.8px 0.5px 0 rgba(254, 44, 85, 0.55));
+    }
+
+    .badge-timely {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px dashed var(--warn-border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-author-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: auto;
+      padding-right: 96px;
+      min-width: 0;
+    }
+
+    .author {
+      display: block;
+      min-width: 0;
+      flex: 0 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font: inherit;
+      color: inherit;
+    }
+
+    .meta-dot {
+      color: var(--ink-muted);
+      opacity: 0.6;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    button.author-btn {
+      border: 0;
+      background: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+
+    button.author-btn:hover {
+      color: var(--ink);
+    }
+
+    .likes {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .likes svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Subtle user note & tags strip (only rendered when present) */
+    .card-user-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .card-note-preview {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.45;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .card-tag {
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Bottom Action Bar */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      padding-right: 96px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .status-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .status-pill[data-status="processing"] {
+      background: var(--status-pick-bg);
+      border-color: var(--status-pick-border);
+      color: var(--status-pick-ink);
+      font-weight: 600;
+    }
+
+    .status-pill[data-status="done"] {
+      background: var(--status-done-bg);
+      border-color: var(--status-done-border);
+      color: var(--status-done-ink);
+      font-weight: 600;
+    }
+
+    .status-pill[data-status="skipped"] {
+      background: var(--status-skip-bg);
+      border-color: var(--status-skip-border);
+      color: var(--status-skip-ink);
+    }
+
+    .footer-right-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-action-link,
+    .card-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .card-action-link:hover,
+    .card-action-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-icon {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 12px;
+      color: var(--ink-muted);
+    }
+
+    .empty-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--pill-active-bg);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer strong {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .footer-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Option 1: Linear / Raindrop Right Slide-Over Drawer */
+    .kcard.is-selected {
+      border-color: var(--ink) !important;
+      box-shadow:
+        0 0 0 1px var(--ink),
+        0 12px 34px -14px var(--shadow-base),
+        inset 1px 1px 0 var(--rim-top),
+        inset -1px -1px 0 var(--rim-bottom);
+    }
+
+    .spotlight-backdrop.is-quicklook {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.54);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity 160ms ease, visibility 160ms ease;
+    }
+
+    html[data-theme="light"] .spotlight-backdrop.is-quicklook {
+      background: rgba(17, 18, 22, 0.30);
+    }
+
+    .spotlight-backdrop.is-quicklook.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    /* Enlarged tactile card matching grid card DNA */
+    .spotlight-backdrop.is-quicklook .spotlight-modal {
+      position: relative;
+      width: min(620px, calc(100vw - 32px));
+      max-height: min(86vh, 780px);
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow:
+        0 28px 80px -20px var(--shadow-base),
+        0 10px 28px -12px var(--shadow-base),
+        inset 1px 1px 0 var(--rim-top),
+        inset -1px -1px 0 var(--rim-bottom);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.97) translate3d(0, 6px, 0);
+      transition: transform 160ms cubic-bezier(0.4, 0, 1, 1),
+                  opacity 160ms ease;
+      will-change: transform, opacity;
+    }
+
+    .spotlight-backdrop.is-quicklook.open .spotlight-modal {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 180ms ease;
+    }
+
+    /* Subtle upper-left specular sheen harmonized with theme tokens */
+    .spotlight-backdrop.is-quicklook .spotlight-modal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at 12% 0%,
+        var(--sheen-color),
+        transparent 62%
+      );
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-backdrop.is-quicklook .spotlight-stage {
+      display: none !important;
+    }
+
+    .spotlight-backdrop.is-quicklook .spotlight-editor {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      max-height: min(86vh, 780px);
+      background: transparent;
+      opacity: 1;
+      transform: none;
+    }
+
+    .spotlight-backdrop.is-quicklook .drawer-header,
+    .spotlight-backdrop.is-quicklook .drawer-footer {
+      background: transparent;
+    }
+
+    .spotlight-backdrop.is-quicklook .drawer-body {
+      overflow-y: auto;
+      opacity: 0;
+      transform: translate3d(0, 4px, 0);
+      transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .spotlight-backdrop.is-quicklook.open .drawer-body {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 200ms ease 55ms, transform 220ms cubic-bezier(0.16, 1, 0.3, 1) 45ms;
+    }
+
+    .spotlight-backdrop.is-quicklook .drawer-body.is-swapping {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 110ms ease, transform 110ms ease;
+    }
+
+    .spotlight-backdrop.is-quicklook .drawer-body.is-swap-next {
+      opacity: 0;
+      transform: translate3d(-12px, 0, 0);
+      transition: opacity 100ms ease, transform 100ms ease;
+    }
+
+    .spotlight-backdrop.is-quicklook .drawer-body.is-swap-prev {
+      opacity: 0;
+      transform: translate3d(12px, 0, 0);
+      transition: opacity 100ms ease, transform 100ms ease;
+    }
+
+    .spotlight-backdrop.is-quicklook .drawer-body.is-enter-next {
+      opacity: 0;
+      transform: translate3d(12px, 0, 0);
+      transition: none;
+    }
+
+    .spotlight-backdrop.is-quicklook .drawer-body.is-enter-prev {
+      opacity: 0;
+      transform: translate3d(-12px, 0, 0);
+      transition: none;
+    }
+
+    #drawerHeaderPlatform {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    #drawerIndex {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ql-plat-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1;
+      color: var(--ink-secondary);
+    }
+
+    .ql-plat-wrap > span {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .ql-plat-icon {
+      display: block;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      vertical-align: middle;
+      transform: translateY(-0.5px);
+      opacity: 0.85;
+    }
+
+    .drawer-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .drawer-nav-btn:hover:not(:disabled) {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--bg-soft);
+    }
+
+    .drawer-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .drawer-item-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-item-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-item-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.48;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .drawer-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spotlight-backdrop.is-quicklook,
+      .spotlight-backdrop.is-quicklook .spotlight-modal,
+      .spotlight-backdrop.is-quicklook .drawer-body {
+        transition: none !important;
+      }
+    }
+
+    /* Split-Screen Spotlight Modal */
+    .spotlight-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .spotlight-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .spotlight-modal {
+      width: min(980px, 100%);
+      max-height: min(88vh, 760px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 32px 90px -24px var(--shadow-base);
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      overflow: hidden;
+      transform: translateY(14px) scale(0.985);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spotlight-backdrop.open .spotlight-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .spotlight-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 36px 28px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-scene {
+      position: relative;
+      perspective: 1300px;
+      width: 100%;
+      max-width: 396px;
+      --sx: 0px;
+      --sy: 0px;
+    }
+
+    .hero-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      box-shadow:
+        0 28px 64px -16px var(--shadow-base),
+        0 12px 24px -10px var(--shadow-base);
+      transform: translate3d(var(--sx), var(--sy), 0);
+      transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-scene.is-active::before {
+      will-change: transform, opacity;
+      opacity: 1;
+      transition: opacity 0.2s ease, transform 0.09s ease-out;
+    }
+
+    .hero-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --px: 50%;
+      --py: 50%;
+      --pbg-x: 0px;
+      --pbg-y: 0px;
+      --pfg-x: 0px;
+      --pfg-y: 0px;
+      --sx: 0px;
+      --sy: 18px;
+      --scale: 1;
+      --active: 0;
+      position: relative;
+      width: 100%;
+      min-height: 266px;
+      padding: 24px 24px 22px;
+      border-radius: 20px;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scale));
+      z-index: 1;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        0 12px 52px -18px var(--shadow-base),
+        0 6px 20px -10px var(--shadow-base),
+        inset 1px 1px 0 var(--rim-top),
+        inset -1px -1px 0 var(--rim-bottom);
+    }
+
+    .hero-card.is-active {
+      will-change: transform;
+      transition: transform 0.09s ease-out;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      line-height: 1.48;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      padding-top: 16px;
+      padding-right: 124px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      min-width: 0;
+    }
+
+    .spotlight-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .spotlight-editor {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      max-height: min(88vh, 760px);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .drawer-header-meta {
+      font-size: 12px;
+      line-height: 1;
+      color: var(--ink-muted);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .drawer-meta-value {
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .drawer-section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .saved-hint {
+      font-size: 11px;
+      color: var(--ink);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .saved-hint.visible {
+      opacity: 0.85;
+    }
+
+    .status-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .status-option {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .status-option:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .status-option.active {
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      font-weight: 600;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 116px;
+      resize: vertical;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.55;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--ink);
+    }
+
+    .tag-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tag-input {
+      flex: 1;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .tag-input:focus {
+      border-color: var(--ink);
+    }
+
+    .tag-add-btn {
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .drawer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .drawer-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .drawer-tag-remove {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      opacity: 0.65;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .drawer-footer {
+      padding: 14px 22px 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--pill-active-bg);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Confirm Modal */
+    .confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 160;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .confirm-backdrop.open {
+      display: flex;
+    }
+
+    .confirm-dialog {
+      width: min(390px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 28px 70px -20px var(--shadow-base);
+    }
+
+    .confirm-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .confirm-desc {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .confirm-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .confirm-btn.danger {
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 220;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-shell,
+      .kcard,
+      .corner-mark,
+      .corner-mark-sheen,
+      .kcard-layer-fg,
+      .kcard-sheen,
+      .kcard-rim,
+      .hero-card,
+      .spotlight-modal,
+      .spotlight-backdrop {
+        transition: none !important;
+      }
+      .app-shell,
+      .kcard,
+      .corner-mark,
+      .corner-mark-sheen,
+      .kcard-layer-fg,
+      .hero-card {
+        transform: none !important;
+      }
+      .corner-mark-sheen,
+      .kcard-sheen,
+      .kcard-rim {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .overview {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .spotlight-modal {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .spotlight-stage {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 24px 18px;
+      }
+      .spotlight-editor {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 22px 14px 48px;
+      }
+      .header {
+        row-gap: 12px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .type-segmented {
+        width: 100%;
+      }
+      .type-btn {
+        flex: 1;
+        text-align: center;
+      }
+      .sort-select {
+        width: 100%;
+      }
+      .drawer-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <h1>Collection</h1>
+        <span class="header-divider" aria-hidden="true"></span>
+        <nav class="underline-nav" id="platformPills" role="group" aria-label="来源平台筛选">
+          <button type="button" class="pill active" data-platform="全部">全部</button>
+          <button type="button" class="pill" data-platform="douyin">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path>
+            </svg>
+            <span>抖音</span>
+          </button>
+          <button type="button" class="pill" data-platform="x" title="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+            </svg>
+            <span>X</span>
+          </button>
+          <button type="button" class="pill" data-platform="youtube" title="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+            </svg>
+            <span>YouTube</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="header-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索..."
+            autocomplete="off"
+            aria-label="搜索收藏"
+          />
+          <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索">×</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="切换黑白主题" title="切换黑白主题">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="sr-only" id="themeLabel">浅纸白</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="overview" aria-label="数据概览">
+      <div class="kpi-grid">
+        <div class="kpi-card is-clickable" id="kpiUnreadCard" title="点击仅查看待查看条目">
+          <div class="kpi-label">待查看</div>
+          <div class="kpi-value" id="kpiUnread">7</div>
+          <div class="kpi-sub" id="kpiUnreadSub">占比 44%</div>
+        </div>
+        <div class="kpi-card is-clickable" id="kpiPickCard" title="点击仅查看待整理条目">
+          <div class="kpi-label">待整理</div>
+          <div class="kpi-value" id="kpiPicked">4</div>
+          <div class="kpi-sub" id="kpiPickedSub">占比 25%</div>
+        </div>
+        <div class="kpi-card is-clickable" id="kpiDoneCard" title="点击仅查看已沉淀条目">
+          <div class="kpi-label">已沉淀</div>
+          <div class="kpi-value" id="kpiDone">3</div>
+          <div class="kpi-sub" id="kpiDoneSub">占比 19%</div>
+        </div>
+        <div class="kpi-card is-clickable" id="kpiSkipCard" title="点击仅查看已跳过条目">
+          <div class="kpi-label">已跳过</div>
+          <div class="kpi-value" id="kpiSkipped">2</div>
+          <div class="kpi-sub" id="kpiSkippedSub">占比 13%</div>
+        </div>
+      </div>
+
+      <div class="dist-card">
+        <div class="dist-head">
+          <span class="dist-title">主题分布</span>
+          <span class="dist-note" id="distNote">共 16 条</span>
+        </div>
+        <svg class="dist-bar-svg" id="distBarSvg" viewBox="0 0 400 12" preserveAspectRatio="none" role="img" aria-label="四个一级分类占比条形图"></svg>
+        <div class="dist-legend" id="distLegend"></div>
+      </div>
+    </section>
+
+    <section class="opt2-bar" aria-label="筛选与排序">
+      <div class="cat-capsule" id="categoryCapsule" role="tablist" aria-label="一级分类"></div>
+
+      <div class="opt2-actions">
+        <div class="dd-wrap" id="typeDdWrap">
+          <button type="button" class="dd-trigger" id="typeDdBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="typeDdLabel">形式: 全部</span>
+            <svg class="dd-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5"></path></svg>
+          </button>
+          <div class="dd-menu" id="typeDdMenu" role="listbox" aria-label="按形式筛选"></div>
+        </div>
+
+        <div class="dd-wrap" id="sortDdWrap">
+          <button type="button" class="dd-trigger" id="sortDdBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="sortDdLabel">排序: 默认</span>
+            <svg class="dd-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5"></path></svg>
+          </button>
+          <div class="dd-menu" id="sortDdMenu" role="listbox" aria-label="排序方式"></div>
+        </div>
+
+        <button type="button" class="opt2-export-btn" id="stripExportBtn" title="导出当前筛选 Markdown">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>导出</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="grid" id="cardGrid" aria-live="polite"></main>
+
+    <div class="empty-state" id="emptyState">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+        <path d="M8 11h6"></path>
+      </svg>
+      <h2 class="empty-title">没有找到匹配的收藏条目</h2>
+      <p class="empty-desc">尝试换一个关键词，或清空当前的分类、内容类型与状态筛选。</p>
+      <button type="button" class="reset-btn" id="resetFiltersBtn">重置全部筛选</button>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <strong>演示数据说明：</strong>当前展示 16 条虚构示例数据（覆盖抖音、X、YouTube 与四大分类）；所有状态、标签与笔记仅保存在浏览器本地（localStorage），无任何外部上报或依赖。</div>
+        <div class="footer-actions">
+          <button type="button" class="footer-btn" id="exportMdBtn">导出筛选 Markdown</button>
+          <button type="button" class="footer-btn" id="exportJsonBtn">导出筛选 JSON</button>
+          <button type="button" class="footer-btn" id="resetLocalBtn">重置本地标记</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  </div>
+
+  <!-- Split-Screen Spotlight Modal -->
+  <div class="spotlight-backdrop is-quicklook" id="spotlightBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="spotlight-modal" id="spotlightModal" data-platform="douyin">
+      <div class="spotlight-stage">
+        <div class="hero-scene">
+          <div class="hero-card" id="heroCard" data-platform="douyin">
+            <div class="corner-mark-layer" aria-hidden="true">
+              <div class="corner-mark" id="heroCornerMark"></div>
+              <div class="corner-mark-sheen" id="heroCornerMarkSheen"></div>
+            </div>
+            <div class="kcard-sheen" aria-hidden="true"></div>
+            <div class="kcard-rim" aria-hidden="true"></div>
+            <div class="kcard-layer-fg">
+              <div class="card-top">
+                <div class="badge-group" id="heroBadges"></div>
+                <span class="badge" id="heroStatusBadge">待审</span>
+              </div>
+            </div>
+            <div class="kcard-layer-mid">
+              <h2 class="hero-title" id="heroTitle"></h2>
+              <div id="heroTags" class="card-tags"></div>
+            </div>
+            <div class="kcard-layer-fg hero-footer">
+              <span class="author" id="heroAuthor"></span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="likes" id="heroLikes"></span>
+            </div>
+          </div>
+        </div>
+        <div class="spotlight-hint">移动指针体验单面多层 3D 视差倾角与柔和光泽</div>
+      </div>
+
+      <div class="spotlight-editor">
+        <div class="drawer-header">
+          <div class="drawer-header-meta">
+            <span id="drawerHeaderPlatform"></span>
+            <span id="drawerIndex">#1</span>
+          </div>
+          <div class="drawer-header-actions">
+            <button type="button" class="drawer-nav-btn" id="drawerPrevBtn" aria-label="上一条" title="上一条">←</button>
+            <button type="button" class="drawer-nav-btn" id="drawerNextBtn" aria-label="下一条" title="下一条">→</button>
+            <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭详情抽屉">×</button>
+          </div>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+          <div class="drawer-item-summary">
+            <div class="drawer-item-badges" id="drawerItemBadges"></div>
+            <h2 class="drawer-item-title" id="drawerTitle"></h2>
+            <div class="drawer-item-meta">
+              <span id="drawerAuthor"></span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span id="drawerLikes"></span>
+            </div>
+          </div>
+
+          <div class="drawer-meta-row">
+            <span class="drawer-section-label">发布时间</span>
+            <span class="drawer-meta-value" id="drawerPublishedAt">待补充</span>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-head">
+              <span class="drawer-section-label">策展状态</span>
+              <span class="saved-hint" id="statusSavedHint">已保存</span>
+            </div>
+            <div class="status-picker" id="drawerStatusPicker"></div>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-head">
+              <span class="drawer-section-label">自定义标签</span>
+            </div>
+            <div class="tag-input-row">
+              <input type="text" id="drawerTagInput" class="tag-input" placeholder="输入标签后按回车添加（如：Claude工作流）" maxlength="24" />
+              <button type="button" id="drawerTagAddBtn" class="tag-add-btn">添加</button>
+            </div>
+            <div class="drawer-tags" id="drawerTags"></div>
+          </div>
+
+          <div class="drawer-section">
+            <div class="drawer-section-head">
+              <label for="drawerNoteInput" class="drawer-section-label">个人笔记 / 核心启发</label>
+              <span class="saved-hint" id="noteSavedHint">已自动保存</span>
+            </div>
+            <textarea id="drawerNoteInput" class="note-textarea" placeholder="记录观看后的要点、待验证问题或与现有工作流的关联……"></textarea>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <button type="button" class="btn-primary" id="copyMdBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <span>复制沉淀模板 (Markdown)</span>
+          </button>
+          <a class="btn-secondary" id="drawerExternalLink" href="https://www.douyin.com" target="_blank" rel="noopener noreferrer">
+            原视频 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page Confirmation Modal -->
+  <div class="confirm-backdrop" id="confirmBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-dialog">
+      <h3 class="confirm-title" id="confirmTitle">重置本地策展标记？</h3>
+      <p class="confirm-desc">这会清空你在本页保存的所有策展状态、自定义标签与个人笔记，并恢复默认状态（全部待审）。24 条原始收藏数据不会受到影响。</p>
+      <div class="confirm-actions">
+        <button type="button" class="confirm-btn" id="confirmCancelBtn">取消</button>
+        <button type="button" class="confirm-btn danger" id="confirmOkBtn">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY_CURATION = "collection-curation-v1";
+      const STORAGE_KEY_THEME = "collection-theme-v1";
+
+      const CURATION_STATUSES = ["unread", "processing", "done", "skipped"];
+      const STATUS_LABELS = {
+        unread: "待查看",
+        processing: "待整理",
+        done: "已沉淀",
+        skipped: "已跳过"
+      };
+      const SHORT_STATUS_LABELS = STATUS_LABELS;
+      const LEGACY_STATUS_MAP = {
+        "待审": "unread",
+        "待查看": "unread",
+        "精选": "processing",
+        "精选待沉淀": "processing",
+        "待整理": "processing",
+        "已入库": "done",
+        "已沉淀入库": "done",
+        "已沉淀": "done",
+        "跳过": "skipped",
+        "跳过/过期": "skipped",
+        "已跳过": "skipped"
+      };
+
+      function normalizeStatus(raw) {
+        if (CURATION_STATUSES.includes(raw)) return raw;
+        return LEGACY_STATUS_MAP[raw] || "unread";
+      }
+
+      const PLATFORM_MINI_SVGS = {
+        douyin: '<svg class="ql-plat-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path></svg>',
+        x: '<svg class="ql-plat-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>',
+        youtube: '<svg class="ql-plat-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>'
+      };
+
+      const DOUYIN_SVG =
+        '<svg class="dy-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+        '<path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path>' +
+        "</svg>";
+
+      const PLATFORM_LABELS = {
+        douyin: "抖音",
+        x: "X",
+        youtube: "YouTube"
+      };
+
+      const PLATFORM_BADGE_SVGS = {
+        douyin: DOUYIN_SVG,
+        x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>',
+        youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>'
+      };
+
+      const CORNER_MARK_SVGS = {
+        douyin:
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path class="dy-cyan" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path>' +
+          '<path class="dy-red" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path>' +
+          '<path class="dy-core" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path>' +
+          "</svg>",
+        x:
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+          '<rect class="x-badge-bg" x="0.5" y="0.5" width="23" height="23" rx="5.5"></rect>' +
+          '<path class="x-mark-core" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>' +
+          "</svg>",
+        youtube:
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path class="yt-body" fill-rule="evenodd" clip-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>' +
+          '<path class="yt-play-hover" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>' +
+          "</svg>"
+      };
+
+
+      const HEART_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>' +
+        "</svg>";
+
+      const ITEMS = [
+        { id: 1, platform: "douyin", title: "把碎片化收藏整理成可检索的本地知识卡片：一套轻量工作流", author: "示例作者A", likes: 12400, likesDisplay: "1.2万", type: "图文", category: "tech", defaultStatus: "done", tags: ["AI", "工作流"], timely: false, url: "https://example.com/demo/item-1", publishedAt: "2026-12-18T19:40:00+08:00" },
+        { id: 2, platform: "youtube", title: "Building Local-First Web Apps with Zero Build Tools (Full Guide)", author: "DemoCreator", likes: 48200, likesDisplay: "4.8万", type: "视频", category: "tech", defaultStatus: "processing", tags: ["前端", "开源"], timely: false, url: "https://example.com/demo/item-2", publishedAt: "2026-12-14T10:15:00+08:00" },
+        { id: 3, platform: "x", title: "Thread: 7 calm UI details that make dashboards feel like native macOS apps", author: "DesignLab", likes: 6380, likesDisplay: "6,380", type: "图文", category: "tech", defaultStatus: "done", tags: ["设计", "UI"], timely: false, url: "https://example.com/demo/item-3", publishedAt: "2026-12-19T08:25:00+08:00" },
+        { id: 4, platform: "douyin", title: "深度思考的三个反直觉习惯：为什么少收藏、多复盘更有效", author: "示例作者B", likes: 35000, likesDisplay: "3.5万", type: "视频", category: "cognition", defaultStatus: "unread", tags: ["思维", "复盘"], timely: false, url: "https://example.com/demo/item-4", publishedAt: "2026-12-06T21:10:00+08:00" },
+        { id: 5, platform: "youtube", title: "Minimalist Desk Setup & Lighting Tips for Deep Work", author: "CalmStudio", likes: 19600, likesDisplay: "1.9万", type: "视频", category: "life", defaultStatus: "unread", tags: ["效率", "桌面"], timely: false, url: "https://example.com/demo/item-5", publishedAt: "2026-11-28T16:05:00+08:00" },
+        { id: 6, platform: "x", title: "Notes on shipping small open-source tools people actually star and reuse", author: "IndieBuilder", likes: 2150, likesDisplay: "2,150", type: "图文", category: "business", defaultStatus: "processing", tags: ["开源", "产品"], timely: false, url: "https://example.com/demo/item-6", publishedAt: "2026-12-11T14:30:00+08:00" },
+        { id: 7, platform: "douyin", title: "10 分钟搞懂命令行与 Git 基础：从 init 到 tag 的清晰图解", author: "技术演示站", likes: 8900, likesDisplay: "8,900", type: "视频", category: "tech", defaultStatus: "unread", tags: ["Git", "开发"], timely: false, url: "https://example.com/demo/item-7", publishedAt: "2026-10-22T09:00:00+08:00" },
+        { id: 8, platform: "douyin", title: "久坐办公护眼与肩颈放松清单：每 50 分钟做这一套就够", author: "生活笔记员", likes: 54000, likesDisplay: "5.4万", type: "视频", category: "life", defaultStatus: "done", tags: ["健康", "习惯"], timely: false, url: "https://example.com/demo/item-8", publishedAt: "2026-11-15T20:20:00+08:00" },
+        { id: 9, platform: "x", title: "Why structured taxonomies beat endless nested folders for personal bookmarks", author: "SystemThinker", likes: 4120, likesDisplay: "4,120", type: "图文", category: "cognition", defaultStatus: "processing", tags: ["知识管理", "分类"], timely: false, url: "https://example.com/demo/item-9", publishedAt: "2026-12-09T11:45:00+08:00" },
+        { id: 10, platform: "youtube", title: "Designing Monochrome Data Visualizations That Stay Readable", author: "ChartCraft", likes: 27400, likesDisplay: "2.7万", type: "视频", category: "tech", defaultStatus: "unread", tags: ["可视化", "设计"], timely: false, url: "https://example.com/demo/item-10", publishedAt: "2026-09-18T17:30:00+08:00" },
+        { id: 11, platform: "douyin", title: "小而美订阅制产品的定价框架与留存指标拆解", author: "商业观察示例", likes: 16200, likesDisplay: "1.6万", type: "视频", category: "business", defaultStatus: "unread", tags: ["商业", "定价"], timely: false, url: "https://example.com/demo/item-11", publishedAt: "2026-11-03T13:15:00+08:00" },
+        { id: 12, platform: "x", title: "Quick tip: clean CSS Grid alignment for dropdown menus with tabular counts", author: "FrontendNotes", likes: 1490, likesDisplay: "1,490", type: "图文", category: "tech", defaultStatus: "processing", tags: ["CSS", "交互"], timely: false, url: "https://example.com/demo/item-12", publishedAt: "2026-12-16T22:00:00+08:00" },
+        { id: 13, platform: "douyin", title: "手冲咖啡入门参数对照表：研磨度、水温与萃取时间", author: "日常风味", likes: 9300, likesDisplay: "9,300", type: "图文", category: "life", defaultStatus: "unread", tags: ["生活", "饮食"], timely: false, url: "https://example.com/demo/item-13", publishedAt: "2026-08-29T08:50:00+08:00" },
+        { id: 14, platform: "youtube", title: "How to Audit Browser Extensions & Keep Your Workflow Fast", author: "CleanMacLab", likes: 11800, likesDisplay: "1.1万", type: "视频", category: "tech", defaultStatus: "skipped", tags: ["工具", "效率"], timely: true, url: "https://example.com/demo/item-14", publishedAt: "2025-12-12T15:00:00+08:00" },
+        { id: 15, platform: "x", title: "Limited-time autumn template bundle (expired demo announcement)", author: "SampleAccount", likes: 320, likesDisplay: "320", type: "图文", category: "tech", defaultStatus: "skipped", tags: ["限时"], timely: true, url: "https://example.com/demo/item-15", publishedAt: "2025-10-05T12:10:00+08:00" },
+        { id: 16, platform: "douyin", title: "做决策前问自己这 4 个问题，大幅减少无效内耗", author: "思维示例", likes: 41000, likesDisplay: "4.1万", type: "视频", category: "cognition", defaultStatus: "unread", tags: ["决策", "认知"], timely: false, url: "https://example.com/demo/item-16", publishedAt: "2026-12-02T19:05:00+08:00" }
+      ];
+
+      const SUBTOPICS = [
+        { key: "ai_agent", label: "AI", colorVar: "var(--sub-1)" },
+        { key: "digital", label: "数码", colorVar: "var(--sub-2)" },
+        { key: "cognition_growth", label: "思维", colorVar: "var(--sub-3)" },
+        { key: "dev_oss", label: "开发", colorVar: "var(--sub-4)" },
+        { key: "health_auto", label: "健康", colorVar: "var(--sub-5)" },
+        { key: "food_biz", label: "餐饮", colorVar: "var(--sub-6)" }
+      ];
+      const SUBTOPIC_LABELS = Object.fromEntries(SUBTOPICS.map((s) => [s.key, s.label]));
+
+      const CATEGORY_LABELS = {
+        "全部": "全部",
+        tech: "科技",
+        cognition: "认知",
+        life: "生活",
+        business: "商业"
+      };
+      const CATEGORIES = [
+        { name: "全部", label: "全部", colorVar: "" },
+        { name: "tech", label: "科技", colorVar: "var(--bar-1)" },
+        { name: "cognition", label: "认知", colorVar: "var(--bar-2)" },
+        { name: "life", label: "生活", colorVar: "var(--bar-3)" },
+        { name: "business", label: "商业", colorVar: "var(--bar-4)" }
+      ];
+
+      const prefersReducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const state = {
+        search: "",
+        platform: "全部",
+        category: "全部",
+        type: "全部",
+        statusFilter: "全部",
+        sort: "default",
+        activeItemId: null,
+        originCardEl: null,
+        isClosing: false,
+        isAnimating: false,
+        flipTimer: null,
+        curation: {}
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggle: document.getElementById("themeToggle"),
+        themeIconSun: document.getElementById("themeIconSun"),
+        themeIconMoon: document.getElementById("themeIconMoon"),
+        themeLabel: document.getElementById("themeLabel"),
+        platformPills: document.getElementById("platformPills"),
+        kpiUnread: document.getElementById("kpiUnread"),
+        kpiUnreadCard: document.getElementById("kpiUnreadCard"),
+        kpiUnreadSub: document.getElementById("kpiUnreadSub"),
+        kpiPicked: document.getElementById("kpiPicked"),
+        kpiPickCard: document.getElementById("kpiPickCard"),
+        kpiPickedSub: document.getElementById("kpiPickedSub"),
+        kpiDone: document.getElementById("kpiDone"),
+        kpiDoneCard: document.getElementById("kpiDoneCard"),
+        kpiDoneSub: document.getElementById("kpiDoneSub"),
+        kpiSkipped: document.getElementById("kpiSkipped"),
+        kpiSkipCard: document.getElementById("kpiSkipCard"),
+        kpiSkippedSub: document.getElementById("kpiSkippedSub"),
+        distBarSvg: document.getElementById("distBarSvg"),
+        distLegend: document.getElementById("distLegend"),
+        distNote: document.getElementById("distNote"),
+        categoryCapsule: document.getElementById("categoryCapsule"),
+        typeDdWrap: document.getElementById("typeDdWrap"),
+        typeDdBtn: document.getElementById("typeDdBtn"),
+        typeDdLabel: document.getElementById("typeDdLabel"),
+        typeDdMenu: document.getElementById("typeDdMenu"),
+        sortDdWrap: document.getElementById("sortDdWrap"),
+        sortDdBtn: document.getElementById("sortDdBtn"),
+        sortDdLabel: document.getElementById("sortDdLabel"),
+        sortDdMenu: document.getElementById("sortDdMenu"),
+        searchInput: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        cardGrid: document.getElementById("cardGrid"),
+        emptyState: document.getElementById("emptyState"),
+        resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+        exportMdBtn: document.getElementById("exportMdBtn"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        resetLocalBtn: document.getElementById("resetLocalBtn"),
+        spotlightBackdrop: document.getElementById("spotlightBackdrop"),
+        heroCard: document.getElementById("heroCard"),
+        heroCornerMark: document.getElementById("heroCornerMark"),
+        heroCornerMarkSheen: document.getElementById("heroCornerMarkSheen"),
+        heroBadges: document.getElementById("heroBadges"),
+        heroStatusBadge: document.getElementById("heroStatusBadge"),
+        heroTitle: document.getElementById("heroTitle"),
+        heroTags: document.getElementById("heroTags"),
+        heroAuthor: document.getElementById("heroAuthor"),
+        heroLikes: document.getElementById("heroLikes"),
+        drawerPublishedAt: document.getElementById("drawerPublishedAt"),
+        drawerBody: document.getElementById("drawerBody"),
+        drawerHeaderPlatform: document.getElementById("drawerHeaderPlatform"),
+        drawerItemBadges: document.getElementById("drawerItemBadges"),
+        drawerTitle: document.getElementById("drawerTitle"),
+        drawerAuthor: document.getElementById("drawerAuthor"),
+        drawerLikes: document.getElementById("drawerLikes"),
+        drawerPrevBtn: document.getElementById("drawerPrevBtn"),
+        drawerNextBtn: document.getElementById("drawerNextBtn"),
+        drawerClose: document.getElementById("drawerClose"),
+        drawerIndex: document.getElementById("drawerIndex"),
+        drawerStatusPicker: document.getElementById("drawerStatusPicker"),
+        statusSavedHint: document.getElementById("statusSavedHint"),
+        drawerTagInput: document.getElementById("drawerTagInput"),
+        drawerTagAddBtn: document.getElementById("drawerTagAddBtn"),
+        drawerTags: document.getElementById("drawerTags"),
+        drawerNoteInput: document.getElementById("drawerNoteInput"),
+        noteSavedHint: document.getElementById("noteSavedHint"),
+        copyMdBtn: document.getElementById("copyMdBtn"),
+        drawerExternalLink: document.getElementById("drawerExternalLink"),
+        confirmBackdrop: document.getElementById("confirmBackdrop"),
+        confirmCancelBtn: document.getElementById("confirmCancelBtn"),
+        confirmOkBtn: document.getElementById("confirmOkBtn"),
+        toast: document.getElementById("toast")
+      };
+
+      let toastTimer = null;
+      let noteHintTimer = null;
+      let statusHintTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getInitialChar(name) {
+        const cleaned = String(name).replace(/^[^\p{L}\p{N}]+/u, "").trim();
+        return cleaned ? Array.from(cleaned)[0].toUpperCase() : "·";
+      }
+
+      function loadCuration() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_CURATION);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              let migrated = false;
+              Object.keys(parsed).forEach((k) => {
+                const entry = parsed[k];
+                if (entry && typeof entry === "object" && entry.status && !CURATION_STATUSES.includes(entry.status)) {
+                  entry.status = normalizeStatus(entry.status);
+                  migrated = true;
+                }
+              });
+              state.curation = parsed;
+              if (migrated) saveCuration();
+            }
+          }
+        } catch (err) {
+          state.curation = {};
+        }
+      }
+
+      function saveCuration() {
+        try {
+          localStorage.setItem(STORAGE_KEY_CURATION, JSON.stringify(state.curation));
+        } catch (err) {
+          // ignore
+        }
+      }
+
+      function getDefaultTags(id) {
+        const found = ITEMS.find((i) => i.id === Number(id));
+        return found && Array.isArray(found.tags) ? found.tags.slice() : [];
+      }
+
+      function getDefaultStatus(id) {
+        const found = ITEMS.find((i) => i.id === Number(id));
+        return found && CURATION_STATUSES.includes(found.defaultStatus) ? found.defaultStatus : "unread";
+      }
+
+      function getMeta(id) {
+        const existing = state.curation[String(id)];
+        const defaultTags = getDefaultTags(id);
+        const defaultStatus = getDefaultStatus(id);
+        if (!existing || typeof existing !== "object") {
+          return { status: defaultStatus, note: "", tags: defaultTags };
+        }
+        return {
+          status: existing.status ? normalizeStatus(existing.status) : defaultStatus,
+          note: typeof existing.note === "string" ? existing.note : "",
+          tags: Array.isArray(existing.tags) ? existing.tags : defaultTags
+        };
+      }
+
+      function updateMeta(id, patch) {
+        const key = String(id);
+        state.curation[key] = Object.assign({}, getMeta(id), patch);
+        saveCuration();
+      }
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("visible"), 2200);
+      }
+
+      function flashHint(hintEl, key) {
+        hintEl.classList.add("visible");
+        if (key === "note") {
+          if (noteHintTimer) clearTimeout(noteHintTimer);
+          noteHintTimer = setTimeout(() => hintEl.classList.remove("visible"), 1400);
+        } else {
+          if (statusHintTimer) clearTimeout(statusHintTimer);
+          statusHintTimer = setTimeout(() => hintEl.classList.remove("visible"), 1200);
+        }
+      }
+
+      function copyTextSafe(text, successMsg) {
+        const fallback = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(successMsg);
+          } catch (err) {
+            showToast("复制失败，请手动选取");
+          }
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function initTheme() {
+        let saved = "dark";
+        try {
+          const val = localStorage.getItem(STORAGE_KEY_THEME);
+          if (val === "dark" || val === "light") saved = val;
+        } catch (err) {
+          saved = "dark";
+        }
+        applyTheme(saved);
+      }
+
+      function applyTheme(theme) {
+        el.html.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        el.themeIconSun.style.display = isDark ? "block" : "none";
+        el.themeIconMoon.style.display = isDark ? "none" : "block";
+        el.themeLabel.textContent = isDark ? "浅纸白" : "曜石黑";
+        try {
+          localStorage.setItem(STORAGE_KEY_THEME, theme);
+        } catch (err) {
+          // ignore
+        }
+      }
+
+      /* Multi-layer single-face 3D tilt + parallax + sheen (Atropos / cards-css mechanics) */
+      function attachParallaxTilt(cardEl, maxTiltDeg, parallaxBgPx, parallaxFgPx, scaleLift) {
+        if (prefersReducedMotion || !cardEl) return;
+
+        let rafId = null;
+        let lastEvent = null;
+
+        function applyTiltFrame() {
+          rafId = null;
+          if (!lastEvent || cardEl.classList.contains("is-flipping")) return;
+          const rect = cardEl.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+
+          const nx = Math.min(Math.max((lastEvent.clientX - rect.left) / rect.width, 0), 1);
+          const ny = Math.min(Math.max((lastEvent.clientY - rect.top) / rect.height, 0), 1);
+          const dx = nx - 0.5;
+          const dy = ny - 0.5;
+
+          const ry = (dx * 2 * maxTiltDeg).toFixed(2) + "deg";
+          const rx = (-dy * 2 * maxTiltDeg).toFixed(2) + "deg";
+          const pbgX = (-dx * parallaxBgPx).toFixed(2) + "px";
+          const pbgY = (-dy * parallaxBgPx).toFixed(2) + "px";
+          const pfgX = (dx * parallaxFgPx).toFixed(2) + "px";
+          const pfgY = (dy * parallaxFgPx).toFixed(2) + "px";
+
+          const sceneEl = cardEl.parentElement;
+          const shX = (-dx * 10).toFixed(1) + "px";
+          const shY = (-dy * 8).toFixed(1) + "px";
+          cardEl.classList.add("is-active");
+          cardEl.style.setProperty("--rx", rx);
+          cardEl.style.setProperty("--ry", ry);
+          cardEl.style.setProperty("--px", (nx * 100).toFixed(1) + "%");
+          cardEl.style.setProperty("--py", (ny * 100).toFixed(1) + "%");
+          cardEl.style.setProperty("--pbg-x", pbgX);
+          cardEl.style.setProperty("--pbg-y", pbgY);
+          cardEl.style.setProperty("--pfg-x", pfgX);
+          cardEl.style.setProperty("--pfg-y", pfgY);
+          cardEl.style.setProperty("--scale", String(scaleLift));
+          cardEl.style.setProperty("--active", "1");
+          if (sceneEl) {
+            sceneEl.classList.add("is-active");
+            sceneEl.style.setProperty("--sx", shX);
+            sceneEl.style.setProperty("--sy", shY);
+          }
+        }
+
+        cardEl.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch" || cardEl.classList.contains("is-flipping")) return;
+          lastEvent = e;
+          if (rafId === null) {
+            rafId = requestAnimationFrame(applyTiltFrame);
+          }
+        });
+
+        cardEl.addEventListener("pointerleave", () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          lastEvent = null;
+          const sceneEl = cardEl.parentElement;
+          cardEl.classList.remove("is-active");
+          cardEl.style.setProperty("--rx", "0deg");
+          cardEl.style.setProperty("--ry", "0deg");
+          cardEl.style.setProperty("--pbg-x", "0px");
+          cardEl.style.setProperty("--pbg-y", "0px");
+          cardEl.style.setProperty("--pfg-x", "0px");
+          cardEl.style.setProperty("--pfg-y", "0px");
+          cardEl.style.setProperty("--scale", "1");
+          cardEl.style.setProperty("--active", "0");
+          if (sceneEl) {
+            sceneEl.classList.remove("is-active");
+            sceneEl.style.setProperty("--sx", "0px");
+            sceneEl.style.setProperty("--sy", "0px");
+          }
+        });
+      }
+
+      function updateKPIs() {
+        const scoped = ITEMS.filter((item) => matchesFilters(item, { ignoreStatus: true }));
+        const total = scoped.length;
+
+        const counts = { unread: 0, processing: 0, done: 0, skipped: 0 };
+        scoped.forEach((item) => {
+          const s = getMeta(item.id).status;
+          if (Object.prototype.hasOwnProperty.call(counts, s)) counts[s] += 1;
+          else counts.unread += 1;
+        });
+
+        const pct = (n) => (total > 0 ? Math.round((n / total) * 100) : 0);
+
+        el.kpiUnread.textContent = String(counts.unread);
+        el.kpiUnreadSub.textContent = "占比 " + pct(counts.unread) + "%";
+        el.kpiPicked.textContent = String(counts.processing);
+        el.kpiPickedSub.textContent = "占比 " + pct(counts.processing) + "%";
+        el.kpiDone.textContent = String(counts.done);
+        el.kpiDoneSub.textContent = "占比 " + pct(counts.done) + "%";
+        el.kpiSkipped.textContent = String(counts.skipped);
+        el.kpiSkippedSub.textContent = "占比 " + pct(counts.skipped) + "%";
+
+        el.kpiUnreadCard.classList.toggle("is-active", state.statusFilter === "unread");
+        el.kpiPickCard.classList.toggle("is-active", state.statusFilter === "processing");
+        el.kpiDoneCard.classList.toggle("is-active", state.statusFilter === "done");
+        el.kpiSkipCard.classList.toggle("is-active", state.statusFilter === "skipped");
+      }
+
+      const DIST_CATEGORIES = [
+        { key: "tech", label: "科技", colorVar: "var(--bar-1)" },
+        { key: "life", label: "生活", colorVar: "var(--bar-2)" },
+        { key: "cognition", label: "认知", colorVar: "var(--bar-3)" },
+        { key: "business", label: "商业", colorVar: "var(--bar-4)" }
+      ];
+
+      function renderDistributionChart() {
+        const total = ITEMS.length;
+        const width = 400;
+        let x = 0;
+        let rects = "";
+        let legendHtml = "";
+
+        el.distBarSvg.classList.toggle("has-selection", state.category !== "全部");
+        if (el.distNote) {
+          const scopedCount = ITEMS.filter((item) => matchesFilters(item, { ignoreStatus: true })).length;
+          el.distNote.textContent = "共 " + scopedCount + " 条";
+        }
+
+        DIST_CATEGORIES.forEach((cat) => {
+          const count = ITEMS.filter((i) => i.category === cat.key).length;
+          const segW = total > 0 ? (count / total) * width : 0;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          const isSelected = state.category === cat.key;
+
+          if (count > 0) {
+            rects +=
+              '<rect class="' + (isSelected ? "is-selected" : "") + '" data-dist-cat="' + cat.key + '" x="' +
+              x.toFixed(2) + '" y="0" width="' + segW.toFixed(2) + '" height="12" fill="' +
+              cat.colorVar + '"><title>' + escapeHtml(cat.label) + "：" + count + " 条 (" + pct + "%)</title></rect>";
+            x += segW;
+          }
+
+          legendHtml +=
+            '<button type="button" class="legend-item' + (isSelected ? " active" : "") + '" data-dist-cat="' + cat.key + '" title="' + escapeHtml(cat.label + "：" + count + " 条 (" + pct + "%)") + '">' +
+            '<span class="legend-left">' +
+            '<span class="legend-swatch" style="background:' + cat.colorVar + '"></span>' +
+            "<span>" + escapeHtml(cat.label) + "</span>" +
+            "</span>" +
+            '<span class="legend-count">' + count + " · " + pct + "%</span>" +
+            "</button>";
+        });
+
+        el.distBarSvg.innerHTML = rects;
+        el.distLegend.innerHTML = legendHtml;
+
+        const onSelectCat = (target) => {
+          state.category = state.category === target ? "全部" : target;
+          render();
+        };
+        el.distBarSvg.querySelectorAll("[data-dist-cat]").forEach((rect) => {
+          rect.addEventListener("click", () => onSelectCat(rect.getAttribute("data-dist-cat")));
+        });
+        el.distLegend.querySelectorAll("[data-dist-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => onSelectCat(btn.getAttribute("data-dist-cat")));
+        });
+      }
+
+      function matchesFilters(item, opts) {
+        const o = opts || {};
+        if (state.platform !== "全部" && item.platform !== state.platform) return false;
+        if (!o.ignoreCategory && state.category !== "全部" && item.category !== state.category) return false;
+        if (!o.ignoreType && state.type !== "全部" && item.type !== state.type) return false;
+        const meta = getMeta(item.id);
+        if (!o.ignoreStatus && state.statusFilter !== "全部" && meta.status !== state.statusFilter) return false;
+        const q = state.search.trim().toLowerCase();
+        if (q) {
+          const hay = [
+            item.title,
+            item.author,
+            item.category,
+            CATEGORY_LABELS[item.category] || item.category,
+            SUBTOPIC_LABELS[item.subtopic] || "",
+            item.type,
+            item.platform,
+            PLATFORM_LABELS[item.platform] || item.platform,
+            item.timely ? "含时效性" : "常规",
+            meta.status,
+            STATUS_LABELS[meta.status] || meta.status,
+            meta.note,
+            meta.tags.join(" ")
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      const CURRENT_YEAR = new Date().getFullYear();
+
+      function parsePublishedAt(value) {
+        if (!value) return null;
+        const ts = Date.parse(value);
+        return Number.isNaN(ts) ? null : ts;
+      }
+
+      function formatPublishedCard(value) {
+        if (!value) return "";
+        const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return "";
+        return m[1] + "-" + m[2] + "-" + m[3];
+      }
+
+      function formatPublishedFull(value) {
+        if (!value) return "待补充";
+        const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+        if (!m) return String(value);
+        return m[4] && m[5] ? m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5] : m[1] + "-" + m[2] + "-" + m[3];
+      }
+
+      function getFilteredOrderedItems() {
+        const filtered = ITEMS.filter((item) => matchesFilters(item));
+        if (state.sort === "likes-desc") {
+          return filtered.slice().sort((a, b) => b.likes - a.likes || a.id - b.id);
+        }
+        if (state.sort === "latest") {
+          return filtered.slice().sort((a, b) => {
+            const ta = parsePublishedAt(a.publishedAt);
+            const tb = parsePublishedAt(b.publishedAt);
+            if (ta === null && tb === null) return a.id - b.id;
+            if (ta === null) return 1;
+            if (tb === null) return -1;
+            return tb - ta || a.id - b.id;
+          });
+        }
+        return filtered;
+      }
+
+      function closeAllDropdowns(exceptWrap) {
+        [el.typeDdWrap, el.sortDdWrap].forEach((wrap) => {
+          if (wrap && wrap !== exceptWrap) {
+            wrap.classList.remove("is-open");
+            const btn = wrap.querySelector(".dd-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      function renderCategoryCapsule() {
+        el.categoryCapsule.innerHTML = CATEGORIES.map((cat) => {
+          const active = state.category === cat.name;
+          return (
+            '<button type="button" class="cat-cap-tab' + (active ? " active" : "") + '" ' +
+            'role="tab" aria-selected="' + (active ? "true" : "false") + '" ' +
+            'data-cat="' + escapeHtml(cat.name) + '">' +
+            escapeHtml(cat.label) +
+            "</button>"
+          );
+        }).join("");
+
+        el.categoryCapsule.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.category = btn.getAttribute("data-cat");
+            render();
+          });
+        });
+      }
+
+      function renderDropdownMenus() {
+        // Type dropdown
+        el.typeDdLabel.textContent = "形式: " + state.type;
+        el.typeDdBtn.classList.toggle("is-filtered", state.type !== "全部");
+
+        const typeOptions = ["全部", "视频", "图文"];
+        el.typeDdMenu.innerHTML = typeOptions.map((tp) => {
+          const count = ITEMS.filter((item) => {
+            if (!matchesFilters(item, { ignoreType: true })) return false;
+            return tp === "全部" ? true : item.type === tp;
+          }).length;
+          const active = state.type === tp;
+          return (
+            '<button type="button" class="dd-option' + (active ? " active" : "") + '" role="option" aria-selected="' + (active ? "true" : "false") + '" data-dd-type="' + escapeHtml(tp) + '">' +
+            '<span class="dd-check" aria-hidden="true">' + (active ? "✓" : "") + '</span><span>' + escapeHtml(tp) + "</span>" +
+            '<span class="dd-count">' + count + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        el.typeDdMenu.querySelectorAll("[data-dd-type]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.type = btn.getAttribute("data-dd-type");
+            closeAllDropdowns();
+            render();
+          });
+        });
+
+        // Sort dropdown
+        const sortLabels = { default: "默认", latest: "最新", "likes-desc": "最热" };
+        el.sortDdLabel.textContent = "排序: " + (sortLabels[state.sort] || "默认");
+        el.sortDdBtn.classList.toggle("is-filtered", state.sort !== "default");
+
+        const sortOptions = [
+          { value: "default", label: "默认" },
+          { value: "latest", label: "最新" },
+          { value: "likes-desc", label: "最热" }
+        ];
+        el.sortDdMenu.innerHTML = sortOptions.map((opt) => {
+          const active = state.sort === opt.value;
+          return (
+            '<button type="button" class="dd-option' + (active ? " active" : "") + '" role="option" aria-selected="' + (active ? "true" : "false") + '" data-dd-sort="' + opt.value + '">' +
+            '<span class="dd-check" aria-hidden="true">' + (active ? "✓" : "") + '</span><span>' + opt.label + '</span><span class="dd-count"></span>' +
+            "</button>"
+          );
+        }).join("");
+
+        el.sortDdMenu.querySelectorAll("[data-dd-sort]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.sort = btn.getAttribute("data-dd-sort");
+            closeAllDropdowns();
+            render();
+          });
+        });
+      }
+
+      function renderCards() {
+        const ordered = getFilteredOrderedItems();
+
+        if (ordered.length === 0) {
+          el.cardGrid.innerHTML = "";
+          el.emptyState.classList.add("visible");
+          return;
+        }
+
+        el.emptyState.classList.remove("visible");
+
+        el.cardGrid.innerHTML = ordered.map((item) => {
+          const meta = getMeta(item.id);
+          const stateClass =
+            meta.status === "processing"
+              ? " is-picked"
+              : meta.status === "done"
+              ? " is-done"
+              : meta.status === "skipped"
+              ? " is-skipped"
+              : "";
+
+          const timelyHtml = item.timely
+            ? '<span class="badge badge-timely">含时效性</span>'
+            : "";
+
+          const userStripHtml = meta.note.trim()
+            ? '<div class="card-user-strip">' +
+              '<div class="card-note-preview">' + escapeHtml(meta.note.trim()) + "</div>" +
+              "</div>"
+            : "";
+
+          return (
+            '<div class="card-scene">' +
+            '<article class="kcard' + stateClass + (state.activeItemId === item.id ? " is-selected" : "") + '" data-platform="' + escapeHtml(item.platform || "douyin") + '" data-card-id="' + item.id + '" tabindex="0" role="button" aria-label="审阅卡片：' + escapeHtml(item.title) + '">' +
+            '<div class="corner-mark-layer" aria-hidden="true">' +
+            '<div class="corner-mark">' + (CORNER_MARK_SVGS[item.platform] || CORNER_MARK_SVGS.douyin) + "</div>" +
+            '<div class="corner-mark-sheen">' + (CORNER_MARK_SVGS[item.platform] || CORNER_MARK_SVGS.douyin) + "</div>" +
+            "</div>" +
+            '<div class="kcard-sheen" aria-hidden="true"></div>' +
+            '<div class="kcard-rim" aria-hidden="true"></div>' +
+            '<div class="kcard-layer-fg">' +
+            '<div class="card-top">' +
+            '<div class="badge-group">' +
+            '<span class="badge badge-platform">' + (PLATFORM_BADGE_SVGS[item.platform] || DOUYIN_SVG) + "<span>" + escapeHtml(PLATFORM_LABELS[item.platform] || item.platform) + "</span></span>" +
+            '<span class="badge">' + escapeHtml(item.type) + "</span>" +
+            '<span class="badge">' + escapeHtml(CATEGORY_LABELS[item.category] || item.category) + "</span>" +
+            timelyHtml +
+            "</div>" +
+            (formatPublishedCard(item.publishedAt)
+              ? '<span class="card-pub-date" title="作者发布时间">' + escapeHtml(formatPublishedCard(item.publishedAt)) + "</span>"
+              : "") +
+            "</div>" +
+            "</div>" +
+            '<div class="kcard-layer-mid">' +
+            '<h3 class="card-title">' + escapeHtml(item.title) + "</h3>" +
+            userStripHtml +
+            '<div class="card-author-row">' +
+            '<button type="button" class="author author-btn" data-filter-author="' + escapeHtml(item.author) + '" title="点击筛选 @' + escapeHtml(item.author) + '">@' + escapeHtml(item.author) + "</button>" +
+            '<span class="meta-dot" aria-hidden="true">·</span>' +
+            '<span class="likes" title="点赞数">' + escapeHtml(item.likesDisplay) + " 赞</span>" +
+            "</div>" +
+            "</div>" +
+            '<div class="kcard-layer-fg card-footer">' +
+            '<button type="button" class="status-pill" data-cycle-id="' + item.id + '" data-status="' + escapeHtml(meta.status) + '" title="点击切换策展状态">' +
+            escapeHtml(SHORT_STATUS_LABELS[meta.status]) +
+            "</button>" +
+            '<div class="footer-right-actions">' +
+            '<button type="button" class="card-action-btn" data-open-spotlight="' + item.id + '">审阅笔记</button>' +
+            '<a class="card-action-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">原视频 ↗</a>' +
+            "</div>" +
+            "</div>" +
+            "</article>" +
+            "</div>"
+          );
+        }).join("");
+
+        el.cardGrid.querySelectorAll(".kcard").forEach((cardEl) => {
+          attachParallaxTilt(cardEl, 8.0, 14, 6.5, 1.022);
+          const id = Number(cardEl.getAttribute("data-card-id"));
+          cardEl.addEventListener("click", () => openSpotlight(id, cardEl));
+          cardEl.addEventListener("keydown", (e) => {
+            if (e.target !== cardEl) return;
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openSpotlight(id, cardEl);
+            }
+          });
+        });
+
+        el.cardGrid.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", (e) => e.stopPropagation());
+        });
+
+        el.cardGrid.querySelectorAll("[data-cycle-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = Number(btn.getAttribute("data-cycle-id"));
+            const current = getMeta(id).status;
+            const next = CURATION_STATUSES[(CURATION_STATUSES.indexOf(current) + 1) % CURATION_STATUSES.length];
+            updateMeta(id, { status: next });
+            showToast("已切换为「" + (STATUS_LABELS[next] || next) + "」");
+            render();
+            if (state.activeItemId === id) renderSpotlightContent(id);
+          });
+        });
+
+        el.cardGrid.querySelectorAll("[data-filter-author]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const author = btn.getAttribute("data-filter-author");
+            const next = state.search.trim() === author ? "" : author;
+            state.search = next;
+            el.searchInput.value = next;
+            render();
+            if (next) {
+              showToast("已筛选 @" + author);
+            }
+          });
+        });
+
+        el.cardGrid.querySelectorAll("[data-open-spotlight]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = Number(btn.getAttribute("data-open-spotlight"));
+            openSpotlight(id, btn.closest(".kcard"));
+          });
+        });
+      }
+
+      function renderSpotlightContent(id) {
+        const item = ITEMS.find((i) => i.id === id);
+        if (!item) return;
+        const meta = getMeta(id);
+
+        el.drawerIndex.textContent = "#" + item.id;
+        el.heroCard.setAttribute("data-platform", item.platform || "douyin");
+        const markSvg = CORNER_MARK_SVGS[item.platform] || CORNER_MARK_SVGS.douyin;
+        el.heroCornerMark.innerHTML = markSvg;
+        el.heroCornerMarkSheen.innerHTML = markSvg;
+        el.heroTitle.textContent = item.title;
+        el.drawerExternalLink.href = item.url;
+        el.heroStatusBadge.textContent = SHORT_STATUS_LABELS[meta.status];
+
+        el.heroBadges.innerHTML =
+          '<span class="badge badge-platform">' + (PLATFORM_BADGE_SVGS[item.platform] || DOUYIN_SVG) + "<span>" + escapeHtml(PLATFORM_LABELS[item.platform] || item.platform) + "</span></span>" +
+          '<span class="badge">' + escapeHtml(item.type) + "</span>" +
+          '<span class="badge">' + escapeHtml(CATEGORY_LABELS[item.category] || item.category) + "</span>" +
+          (item.timely ? '<span class="badge badge-timely">含时效性</span>' : "");
+
+        el.heroTags.innerHTML = meta.tags.map((t) => '<span class="card-tag">#' + escapeHtml(t) + "</span>").join("");
+
+        el.heroAuthor.textContent = "@" + item.author;
+
+        el.heroLikes.textContent = item.likesDisplay + " 赞";
+        if (el.drawerPublishedAt) {
+          el.drawerPublishedAt.textContent = formatPublishedFull(item.publishedAt);
+        }
+        if (el.spotlightModal) el.spotlightModal.setAttribute("data-platform", item.platform || "douyin");
+        if (el.drawerTitle) el.drawerTitle.textContent = item.title;
+        if (el.drawerAuthor) el.drawerAuthor.textContent = "@" + item.author;
+        if (el.drawerLikes) el.drawerLikes.textContent = item.likesDisplay + " 赞";
+        if (el.drawerHeaderPlatform) {
+          const plat = item.platform || "douyin";
+          const pName = plat === "youtube" ? "YouTube" : plat === "x" ? "X" : "抖音";
+          const pSvg = PLATFORM_MINI_SVGS[plat] || PLATFORM_MINI_SVGS.douyin;
+          el.drawerHeaderPlatform.innerHTML = '<span class="ql-plat-wrap">' + pSvg + "<span>" + pName + " · " + escapeHtml(item.type) + "</span></span>";
+        }
+        if (el.drawerItemBadges) {
+          const catLabel = CATEGORY_LABELS[item.category] || item.category;
+          el.drawerItemBadges.innerHTML =
+            '<span class="badge">' + escapeHtml(catLabel) + "</span>" +
+            (item.timely ? '<span class="badge badge-timely">含时效性</span>' : "") +
+            '<span class="badge">' + escapeHtml(SHORT_STATUS_LABELS[meta.status] || meta.status) + "</span>";
+        }
+        const orderedNav = getFilteredOrderedItems();
+        const navIdx = orderedNav.findIndex((x) => x.id === id);
+        if (el.drawerPrevBtn) el.drawerPrevBtn.disabled = navIdx <= 0;
+        if (el.drawerNextBtn) el.drawerNextBtn.disabled = navIdx < 0 || navIdx >= orderedNav.length - 1;
+
+        el.drawerStatusPicker.innerHTML = CURATION_STATUSES.map((st) => {
+          const active = meta.status === st ? " active" : "";
+          return '<button type="button" class="status-option' + active + '" data-opt="' + escapeHtml(st) + '">' + escapeHtml(STATUS_LABELS[st] || st) + "</button>";
+        }).join("");
+
+        el.drawerStatusPicker.querySelectorAll("[data-opt]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            updateMeta(id, { status: btn.getAttribute("data-opt") });
+            flashHint(el.statusSavedHint, "status");
+            render();
+            renderSpotlightContent(id);
+          });
+        });
+
+        el.drawerTags.innerHTML = meta.tags.map((tag, idx) =>
+          '<span class="drawer-tag-chip">#' + escapeHtml(tag) +
+          '<button type="button" class="drawer-tag-remove" data-remove-tag="' + idx + '" aria-label="删除标签 ' + escapeHtml(tag) + '">×</button></span>'
+        ).join("");
+
+        el.drawerTags.querySelectorAll("[data-remove-tag]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-remove-tag"));
+            const current = getMeta(id).tags.slice();
+            current.splice(idx, 1);
+            updateMeta(id, { tags: current });
+            render();
+            renderSpotlightContent(id);
+          });
+        });
+
+        if (document.activeElement !== el.drawerNoteInput) {
+          el.drawerNoteInput.value = meta.note;
+        }
+      }
+
+      function resetCardTilt(cardEl) {
+        if (!cardEl) return;
+        cardEl.classList.remove("is-active");
+        cardEl.style.setProperty("--rx", "0deg");
+        cardEl.style.setProperty("--ry", "0deg");
+        cardEl.style.setProperty("--pbg-x", "0px");
+        cardEl.style.setProperty("--pbg-y", "0px");
+        cardEl.style.setProperty("--pfg-x", "0px");
+        cardEl.style.setProperty("--pfg-y", "0px");
+        cardEl.style.setProperty("--sx", "0px");
+        cardEl.style.setProperty("--sy", "12px");
+        cardEl.style.setProperty("--scale", "1");
+        cardEl.style.setProperty("--active", "0");
+      }
+
+      function computeFlipTransform(fromRect, toRect) {
+        const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
+        const dy = (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2);
+        const sx = Math.max(fromRect.width / Math.max(toRect.width, 1), 0.35);
+        const sy = Math.max(fromRect.height / Math.max(toRect.height, 1), 0.35);
+        const tiltY = Math.max(-9, Math.min(9, -(dx / window.innerWidth) * 18));
+        const tiltX = Math.max(-7, Math.min(7, (dy / window.innerHeight) * 14));
+        return (
+          "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0) " +
+          "scale(" + sx.toFixed(3) + ", " + sy.toFixed(3) + ") " +
+          "rotateX(" + tiltX.toFixed(1) + "deg) rotateY(" + tiltY.toFixed(1) + "deg)"
+        );
+      }
+
+      function syncSelectedCardClass() {
+        el.cardGrid.querySelectorAll(".kcard").forEach((c) => {
+          const cid = Number(c.getAttribute("data-card-id"));
+          c.classList.toggle("is-selected", state.activeItemId === cid);
+        });
+      }
+
+      function clearFlipTimer() {
+        if (state.flipTimer !== null) {
+          clearTimeout(state.flipTimer);
+          state.flipTimer = null;
+        }
+      }
+
+      function openSpotlight(id, originEl, navDir) {
+        // Clicking the already-open card toggles the preview closed cleanly
+        if (!navDir && state.activeItemId === id && el.spotlightBackdrop.classList.contains("open")) {
+          closeSpotlight();
+          return;
+        }
+        clearFlipTimer();
+        state.isClosing = false;
+        const wasOpen = el.spotlightBackdrop.classList.contains("open");
+        state.activeItemId = id;
+        state.originCardEl = originEl || el.cardGrid.querySelector('[data-card-id="' + id + '"]');
+        syncSelectedCardClass();
+
+        if (wasOpen && !prefersReducedMotion && el.drawerBody) {
+          const outCls = navDir > 0 ? "is-swap-next" : navDir < 0 ? "is-swap-prev" : "is-swapping";
+          const enterCls = navDir > 0 ? "is-enter-next" : navDir < 0 ? "is-enter-prev" : "";
+          el.drawerBody.classList.remove("is-swapping", "is-swap-next", "is-swap-prev", "is-enter-next", "is-enter-prev");
+          el.drawerBody.classList.add(outCls);
+          state.flipTimer = setTimeout(() => {
+            renderSpotlightContent(id);
+            el.drawerNoteInput.value = getMeta(id).note;
+            el.drawerTagInput.value = "";
+            el.drawerBody.classList.remove(outCls);
+            if (enterCls) {
+              el.drawerBody.classList.add(enterCls);
+              void el.drawerBody.offsetWidth;
+              requestAnimationFrame(() => {
+                el.drawerBody.classList.remove(enterCls);
+              });
+            }
+            state.flipTimer = null;
+          }, 95);
+          return;
+        }
+
+        renderSpotlightContent(id);
+        el.drawerNoteInput.value = getMeta(id).note;
+        el.drawerTagInput.value = "";
+        el.spotlightBackdrop.classList.add("open");
+        el.spotlightBackdrop.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      }
+
+      function navigateDrawer(delta) {
+        if (state.activeItemId == null) return;
+        const ordered = getFilteredOrderedItems();
+        const idx = ordered.findIndex((x) => x.id === state.activeItemId);
+        if (idx < 0) return;
+        const nextIdx = idx + delta;
+        if (nextIdx < 0 || nextIdx >= ordered.length) return;
+        const nextItem = ordered[nextIdx];
+        const nextCard = el.cardGrid.querySelector('[data-card-id="' + nextItem.id + '"]');
+        openSpotlight(nextItem.id, nextCard, delta);
+        if (nextCard && typeof nextCard.scrollIntoView === "function") {
+          nextCard.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+      }
+
+      function closeSpotlight() {
+        if (state.activeItemId == null && !el.spotlightBackdrop.classList.contains("open")) return;
+        clearFlipTimer();
+        state.isClosing = true;
+        el.spotlightBackdrop.classList.remove("open");
+        el.spotlightBackdrop.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        state.activeItemId = null;
+        state.originCardEl = null;
+        syncSelectedCardClass();
+        state.flipTimer = setTimeout(() => {
+          state.isClosing = false;
+          state.flipTimer = null;
+        }, 220);
+      }
+
+      function addTagFromInput() {
+        if (state.activeItemId == null) return;
+        const raw = el.drawerTagInput.value.trim().replace(/^#+/, "");
+        if (!raw) return;
+        const current = getMeta(state.activeItemId).tags.slice();
+        if (!current.includes(raw)) {
+          current.push(raw);
+          updateMeta(state.activeItemId, { tags: current });
+          render();
+          renderSpotlightContent(state.activeItemId);
+        }
+        el.drawerTagInput.value = "";
+        el.drawerTagInput.focus();
+      }
+
+      function buildMarkdownBlock(item) {
+        const meta = getMeta(item.id);
+        const tagLine = meta.tags.length > 0 ? meta.tags.map((t) => "`#" + t + "`").join(" ") : "无";
+        const noteText = meta.note.trim() ? meta.note.trim() : "（待展开提炼）";
+        return [
+          "### " + item.title,
+          "- **来源平台**：" + (PLATFORM_LABELS[item.platform] || item.platform),
+          "- **作者**：" + item.author,
+          "- **形式 / 分类**：" + item.type + " · " + (CATEGORY_LABELS[item.category] || item.category) + " (`" + item.category + "`)" + (item.timely ? " · 含时效性" : ""),
+          "- **点赞数**：" + item.likesDisplay,
+          "- **发布时间**：" + formatPublishedFull(item.publishedAt),
+          "- **策展状态**：" + (STATUS_LABELS[meta.status] || meta.status) + " (`" + meta.status + "`)",
+          "- **标签**：" + tagLine,
+          "- **原链接**：" + item.url,
+          "- **个人笔记**：" + noteText
+        ].join("\n");
+      }
+
+      function downloadFile(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("已导出 " + filename);
+        } catch (err) {
+          copyTextSafe(content, "已复制到剪贴板");
+        }
+      }
+
+      function render() {
+        el.platformPills.querySelectorAll("[data-platform]").forEach((btn) => {
+          if (!btn.disabled) {
+            btn.classList.toggle("active", btn.getAttribute("data-platform") === state.platform);
+          }
+        });
+        el.searchClear.classList.toggle("visible", state.search.length > 0);
+        updateKPIs();
+        renderDistributionChart();
+        renderCategoryCapsule();
+        renderDropdownMenus();
+        renderCards();
+      }
+
+      function bindEvents() {
+        attachParallaxTilt(el.heroCard, 10.0, 18, 8.0, 1.024);
+
+        el.themeToggle.addEventListener("click", () => {
+          const next = el.html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+        });
+
+        el.platformPills.querySelectorAll("[data-platform]").forEach((btn) => {
+          if (btn.disabled) return;
+          btn.addEventListener("click", () => {
+            state.platform = btn.getAttribute("data-platform");
+            render();
+          });
+        });
+
+        el.searchInput.addEventListener("input", (e) => {
+          state.search = e.target.value;
+          render();
+        });
+
+        el.searchClear.addEventListener("click", () => {
+          state.search = "";
+          el.searchInput.value = "";
+          el.searchInput.focus();
+          render();
+        });
+
+        [
+          { wrap: el.typeDdWrap, btn: el.typeDdBtn },
+          { wrap: el.sortDdWrap, btn: el.sortDdBtn }
+        ].forEach(({ wrap, btn }) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const willOpen = !wrap.classList.contains("is-open");
+            closeAllDropdowns(wrap);
+            wrap.classList.toggle("is-open", willOpen);
+            btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          });
+        });
+
+        el.kpiUnreadCard.addEventListener("click", () => {
+          state.statusFilter = state.statusFilter === "unread" ? "全部" : "unread";
+          render();
+        });
+
+        el.kpiPickCard.addEventListener("click", () => {
+          state.statusFilter = state.statusFilter === "processing" ? "全部" : "processing";
+          render();
+        });
+
+        el.kpiDoneCard.addEventListener("click", () => {
+          state.statusFilter = state.statusFilter === "done" ? "全部" : "done";
+          render();
+        });
+
+        el.kpiSkipCard.addEventListener("click", () => {
+          state.statusFilter = state.statusFilter === "skipped" ? "全部" : "skipped";
+          render();
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".dd-wrap")) closeAllDropdowns();
+        });
+
+        el.resetFiltersBtn.addEventListener("click", () => {
+          state.search = "";
+          state.platform = "全部";
+          state.category = "全部";
+          state.type = "全部";
+          state.statusFilter = "全部";
+          state.sort = "default";
+          el.searchInput.value = "";
+          render();
+        });
+
+        el.drawerClose.addEventListener("click", closeSpotlight);
+        if (el.drawerPrevBtn) el.drawerPrevBtn.addEventListener("click", () => navigateDrawer(-1));
+        if (el.drawerNextBtn) el.drawerNextBtn.addEventListener("click", () => navigateDrawer(1));
+        el.spotlightBackdrop.addEventListener("click", (e) => {
+          if (e.target === el.spotlightBackdrop) closeSpotlight();
+        });
+
+        el.drawerTagAddBtn.addEventListener("click", addTagFromInput);
+        el.drawerTagInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addTagFromInput();
+          }
+        });
+
+        el.drawerNoteInput.addEventListener("input", (e) => {
+          if (state.activeItemId == null) return;
+          updateMeta(state.activeItemId, { note: e.target.value });
+          flashHint(el.noteSavedHint, "note");
+          render();
+        });
+
+        el.copyMdBtn.addEventListener("click", () => {
+          if (state.activeItemId == null) return;
+          const item = ITEMS.find((i) => i.id === state.activeItemId);
+          if (item) copyTextSafe(buildMarkdownBlock(item), "已复制 Markdown 沉淀模板");
+        });
+
+        const stripExportBtn = document.getElementById("stripExportBtn");
+        if (stripExportBtn) stripExportBtn.addEventListener("click", () => el.exportMdBtn.click());
+
+        el.exportMdBtn.addEventListener("click", () => {
+          const ordered = getFilteredOrderedItems();
+          if (ordered.length === 0) {
+            showToast("当前筛选结果为空");
+            return;
+          }
+          const md =
+            "# Collection 导出（" + ordered.length + " 条）\n\n" +
+            ordered.map((item) => buildMarkdownBlock(item)).join("\n\n");
+          downloadFile("collection_export.md", md, "text/markdown;charset=utf-8");
+        });
+
+        el.exportJsonBtn.addEventListener("click", () => {
+          const ordered = getFilteredOrderedItems();
+          if (ordered.length === 0) {
+            showToast("当前筛选结果为空");
+            return;
+          }
+          const data = ordered.map((item) => {
+            const meta = getMeta(item.id);
+            return Object.assign({}, item, {
+              categoryLabel: CATEGORY_LABELS[item.category] || item.category,
+              status: meta.status,
+              statusLabel: STATUS_LABELS[meta.status] || meta.status,
+              tags: meta.tags,
+              note: meta.note
+            });
+          });
+          downloadFile("collection_export.json", JSON.stringify(data, null, 2), "application/json;charset=utf-8");
+        });
+
+        el.resetLocalBtn.addEventListener("click", () => el.confirmBackdrop.classList.add("open"));
+        el.confirmCancelBtn.addEventListener("click", () => el.confirmBackdrop.classList.remove("open"));
+        el.confirmBackdrop.addEventListener("click", (e) => {
+          if (e.target === el.confirmBackdrop) el.confirmBackdrop.classList.remove("open");
+        });
+
+        el.confirmOkBtn.addEventListener("click", () => {
+          state.curation = {};
+          saveCuration();
+          el.confirmBackdrop.classList.remove("open");
+          if (state.activeItemId != null) {
+            renderSpotlightContent(state.activeItemId);
+            el.drawerNoteInput.value = "";
+          }
+          render();
+          showToast("已重置本地策展标记");
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (document.querySelector(".dd-wrap.is-open")) {
+              closeAllDropdowns();
+            } else if (el.confirmBackdrop.classList.contains("open")) {
+              el.confirmBackdrop.classList.remove("open");
+            } else if (e.target === el.searchInput) {
+              if (el.searchInput.value) {
+                state.search = "";
+                el.searchInput.value = "";
+                render();
+              }
+              el.searchInput.blur();
+            }
+          }
+        });
+      }
+
+      loadCuration();
+      initTheme();
+      renderDistributionChart();
+      bindEvents();
+      render();
+    })();
+  </script>
+</body>
+</html>
