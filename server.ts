@@ -330,6 +330,15 @@ export function updateItemByKey(
   if (patch.tags !== undefined) cur.tags = sanitizeTags(patch.tags);
   if (patch.note !== undefined) cur.note = String(patch.note);
   if (patch.summary !== undefined) cur.summary = String(patch.summary).trim();
+  if (patch.likes !== undefined) {
+    cur.likes = Math.max(0, Math.round(Number(patch.likes) || 0));
+    cur.likesDisplay =
+      patch.likesDisplay !== undefined
+        ? String(patch.likesDisplay).trim() || formatLikes(cur.likes)
+        : formatLikes(cur.likes);
+  } else if (patch.likesDisplay !== undefined) {
+    cur.likesDisplay = String(patch.likesDisplay).trim() || formatLikes(cur.likes);
+  }
   if (patch.title !== undefined) {
     const t = String(patch.title).trim();
     if (!t) return { ok: false, status: 400, error: "title 不能为空" };

@@ -95,6 +95,8 @@ const TOOLS = [
         category: { type: "string", enum: [...DICTIONARY.categories] },
         type: { type: "string", enum: [...DICTIONARY.types] },
         tags: { type: "array", items: { type: "string" } },
+        likes: { type: "number" },
+        likesDisplay: { type: "string" },
         title: { type: "string" },
         author: { type: "string" },
         timely: { type: "boolean" },

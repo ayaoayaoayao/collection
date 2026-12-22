@@ -2050,6 +2050,7 @@
     }
 
     .drawer-item-summary {
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -2296,6 +2297,7 @@
     }
 
     .drawer-section {
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -2395,6 +2397,74 @@
 
     .note-textarea:focus {
       border-color: var(--ink);
+    }
+
+    .drawer-summary-details {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .drawer-summary-toggle {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--ink-secondary);
+      transition: color 0.14s ease;
+    }
+
+    .drawer-summary-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .drawer-summary-toggle:hover {
+      color: var(--ink);
+    }
+
+    .drawer-summary-chevron {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+
+    .drawer-summary-details[open] .drawer-summary-chevron {
+      transform: rotate(180deg);
+    }
+
+    .drawer-summary-body {
+      max-height: 190px;
+      overflow-y: auto;
+      padding: 0 12px 11px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+    }
+
+    .drawer-ts-link {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--ink) 38%, transparent);
+      text-underline-offset: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      border-radius: 3px;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease, background 0.14s ease;
+    }
+
+    .drawer-ts-link:hover {
+      text-decoration-color: var(--ink);
+      background: var(--border);
     }
 
     [hidden] {
@@ -2919,6 +2989,16 @@
             <div class="drawer-tags" id="drawerTags"></div>
           </div>
 
+          <details class="drawer-summary-details" id="drawerSummaryDetails" hidden>
+            <summary class="drawer-summary-toggle">
+              <span>摘要</span>
+              <svg class="drawer-summary-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5"></path>
+              </svg>
+            </summary>
+            <div class="drawer-summary-body" id="drawerSummaryText"></div>
+          </details>
+
           <div class="drawer-section">
             <div class="drawer-section-head">
               <label for="drawerNoteInput" class="drawer-section-label">笔记</label>
@@ -3181,6 +3261,8 @@
         drawerTagInput: document.getElementById("drawerTagInput"),
         drawerTagAddBtn: document.getElementById("drawerTagAddBtn"),
         drawerTags: document.getElementById("drawerTags"),
+        drawerSummaryDetails: document.getElementById("drawerSummaryDetails"),
+        drawerSummaryText: document.getElementById("drawerSummaryText"),
         drawerNoteInput: document.getElementById("drawerNoteInput"),
         noteSavedHint: document.getElementById("noteSavedHint"),
         copyMdBtn: document.getElementById("copyMdBtn"),
@@ -3202,6 +3284,72 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function extractYouTubeVideoId(url) {
+        try {
+          const parsed = new URL(url);
+          const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+          let id = null;
+          if (host === "youtu.be") {
+            id = parsed.pathname.split("/").filter(Boolean)[0] || null;
+          } else if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+            if (parsed.pathname === "/watch") {
+              id = parsed.searchParams.get("v");
+            } else {
+              const match = parsed.pathname.match(/^\/(?:shorts|embed)\/([^/?#]+)/);
+              id = match ? match[1] : null;
+            }
+          }
+          return id && /^[A-Za-z0-9_-]{6,20}$/.test(id) ? id : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function parseTimestampSeconds(ts) {
+        const parts = String(ts).split(":").map((p) => Number(p));
+        if (parts.some((n) => !Number.isInteger(n) || n < 0)) return null;
+        if (parts.length === 2) {
+          const [m, s] = parts;
+          if (s >= 60) return null;
+          return m * 60 + s;
+        }
+        if (parts.length === 3) {
+          const [h, m, s] = parts;
+          if (m >= 60 || s >= 60) return null;
+          return h * 3600 + m * 60 + s;
+        }
+        return null;
+      }
+
+      function renderSummaryWithTimestamps(sum, item) {
+        const safe = escapeHtml(sum);
+        if (!item || item.platform !== "youtube") return safe;
+        const videoId = extractYouTubeVideoId(item.url);
+        if (!videoId) return safe;
+        return safe.replace(
+          /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\s*[-–—]\s*(\d{1,2}:\d{2}(?::\d{2})?))?\b/g,
+          (full, startTs) => {
+            const secs = parseTimestampSeconds(startTs);
+            if (secs === null) return full;
+            const href =
+              "https://www.youtube.com/watch?v=" +
+              encodeURIComponent(videoId) +
+              "&t=" +
+              secs +
+              "s";
+            return (
+              '<a class="drawer-ts-link" href="' +
+              href +
+              '" target="_blank" rel="noopener noreferrer" title="空降到原视频 ' +
+              startTs +
+              '">' +
+              full +
+              "</a>"
+            );
+          }
+        );
       }
 
       function getInitialChar(name) {
@@ -3975,6 +4123,25 @@
           });
         });
 
+        if (el.drawerSummaryDetails && el.drawerSummaryText) {
+          const sum = typeof item.summary === "string" ? item.summary.trim() : "";
+          const key = String(item.id);
+          if (sum) {
+            const sameItem = el.drawerSummaryDetails.dataset.itemId === key;
+            el.drawerSummaryDetails.hidden = false;
+            if (!sameItem) {
+              el.drawerSummaryDetails.open = false;
+              el.drawerSummaryDetails.dataset.itemId = key;
+            }
+            el.drawerSummaryText.innerHTML = renderSummaryWithTimestamps(sum, item);
+          } else {
+            el.drawerSummaryDetails.hidden = true;
+            el.drawerSummaryDetails.open = false;
+            delete el.drawerSummaryDetails.dataset.itemId;
+            el.drawerSummaryText.innerHTML = "";
+          }
+        }
+
         if (document.activeElement !== el.drawerNoteInput) {
           el.drawerNoteInput.value = meta.note;
         }
@@ -4074,6 +4241,9 @@
         el.spotlightBackdrop.classList.remove("open");
         el.spotlightBackdrop.setAttribute("aria-hidden", "true");
         document.body.classList.remove("modal-open");
+        if (el.drawerSummaryDetails) {
+          delete el.drawerSummaryDetails.dataset.itemId;
+        }
         state.activeItemId = null;
         state.originCardEl = null;
         syncSelectedCardClass();
@@ -4124,7 +4294,7 @@
           "- **原链接**：" + item.url
         );
         if (typeof item.summary === "string" && item.summary.trim()) {
-          lines.push("- **内容简介**：" + item.summary.trim());
+          lines.push("- **摘要**：" + item.summary.trim());
         }
         lines.push("- **个人笔记**：" + noteText);
         return lines.join("\n");
