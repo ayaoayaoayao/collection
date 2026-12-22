@@ -1122,7 +1122,42 @@
     }
 
     .kcard.is-skipped {
-      opacity: 0.62;
+      background-color: var(--surface-subtle);
+      border-color: var(--border);
+      box-shadow: 0 4px 12px -10px var(--shadow-base);
+    }
+
+    .kcard.is-skipped .card-title {
+      color: var(--ink-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .kcard.is-skipped .card-top,
+    .kcard.is-skipped .card-author-row,
+    .kcard.is-skipped .card-user-strip {
+      opacity: 0.68;
+      transition: opacity 0.2s ease;
+    }
+
+    .kcard.is-skipped .corner-mark-layer {
+      opacity: 0.42;
+      transition: opacity 0.24s ease;
+    }
+
+    .kcard.is-skipped:hover {
+      background-color: var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    .kcard.is-skipped:hover .card-title {
+      color: var(--ink);
+    }
+
+    .kcard.is-skipped:hover .card-top,
+    .kcard.is-skipped:hover .card-author-row,
+    .kcard.is-skipped:hover .card-user-strip,
+    .kcard.is-skipped:hover .corner-mark-layer {
+      opacity: 1;
     }
 
     /* Layer 0.5: Option A — Single Oversized Corner Blind-Embossed Motif */
@@ -1160,11 +1195,10 @@
     .corner-mark-layer::after {
       content: "";
       position: absolute;
-      right: -54px;
-      bottom: -58px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
+      right: -90px;
+      bottom: -94px;
+      width: 300px;
+      height: 300px;
       pointer-events: none;
       opacity: 0;
       z-index: 0;
@@ -1173,10 +1207,10 @@
     }
 
     .hero-card .corner-mark-layer::after {
-      right: -76px;
-      bottom: -80px;
-      width: 316px;
-      height: 316px;
+      right: -120px;
+      bottom: -124px;
+      width: 400px;
+      height: 400px;
     }
 
     .corner-mark,
@@ -1333,7 +1367,7 @@
       /* YouTube: Official #FF0033 + pure #FFFFFF center play triangle + ambient crimson glow (no SVG filter) */
       .kcard[data-platform="youtube"]:hover .corner-mark-layer::after,
       .hero-card[data-platform="youtube"]:hover .corner-mark-layer::after {
-        background: radial-gradient(circle, rgba(255, 0, 51, 0.26) 0%, rgba(255, 0, 51, 0.08) 46%, transparent 72%);
+        background: radial-gradient(circle closest-side at 50% 50%, rgba(255, 0, 51, 0.22) 0%, rgba(255, 0, 51, 0.09) 34%, rgba(255, 0, 51, 0.025) 64%, transparent 92%);
         opacity: 1;
       }
 
@@ -1352,8 +1386,8 @@
       .kcard[data-platform="douyin"]:hover .corner-mark-layer::after,
       .hero-card[data-platform="douyin"]:hover .corner-mark-layer::after {
         background:
-          radial-gradient(circle at 42% 44%, rgba(37, 244, 238, 0.14) 0%, transparent 56%),
-          radial-gradient(circle at 58% 56%, rgba(254, 44, 85, 0.14) 0%, transparent 56%);
+          radial-gradient(circle closest-side at 44% 45%, rgba(37, 244, 238, 0.13) 0%, rgba(37, 244, 238, 0.045) 42%, rgba(37, 244, 238, 0.01) 70%, transparent 94%),
+          radial-gradient(circle closest-side at 56% 55%, rgba(254, 44, 85, 0.13) 0%, rgba(254, 44, 85, 0.045) 42%, rgba(254, 44, 85, 0.01) 70%, transparent 94%);
         opacity: 1;
       }
 
@@ -1390,7 +1424,7 @@
 
       .kcard[data-platform="x"]:hover .corner-mark-layer::after,
       .hero-card[data-platform="x"]:hover .corner-mark-layer::after {
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 72%);
+        background: radial-gradient(circle closest-side at 50% 50%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0.012) 68%, transparent 92%);
         opacity: 1;
       }
 
@@ -1410,7 +1444,7 @@
 
       html[data-theme="light"] .kcard[data-platform="x"]:hover .corner-mark-layer::after,
       html[data-theme="light"] .hero-card[data-platform="x"]:hover .corner-mark-layer::after {
-        background: radial-gradient(circle, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.04) 48%, transparent 72%);
+        background: radial-gradient(circle closest-side at 50% 50%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.04) 38%, rgba(0, 0, 0, 0.01) 68%, transparent 92%);
         opacity: 1;
       }
 
@@ -1522,9 +1556,8 @@
     }
 
     .badge-platform {
-      font-weight: 600;
-      color: var(--ink);
-      border: 1px solid var(--border);
+      font-weight: 500;
+      color: var(--ink-secondary);
       transition: filter 0.2s ease;
     }
 
@@ -1623,10 +1656,11 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      border: 1px solid var(--border);
+      padding: 2px 0 2px 10px;
+      border: 0;
+      border-left: 2px solid var(--border-strong);
+      border-radius: 0;
+      background: transparent;
     }
 
     .card-note-preview {
@@ -1660,7 +1694,7 @@
       align-items: center;
       justify-content: flex-start;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 10px;
       padding-top: 12px;
       padding-right: 96px;
     }
@@ -1668,74 +1702,58 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
+      gap: 6px;
+      padding: 4px 0;
+      border-radius: 0;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
-      border: 1px solid var(--border-strong);
+      border: 0;
       background: transparent;
       color: var(--ink-secondary);
       white-space: nowrap;
-      transition: all 0.14s ease;
+      transition: color 0.14s ease;
     }
 
     .status-pill:hover {
-      border-color: var(--ink);
       color: var(--ink);
     }
 
-    .status-pill[data-status="processing"] {
-      background: var(--status-pick-bg);
-      border-color: var(--status-pick-border);
-      color: var(--status-pick-ink);
-      font-weight: 600;
+    .status-dot-svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
     }
 
-    .status-pill[data-status="done"] {
-      background: var(--status-done-bg);
-      border-color: var(--status-done-border);
-      color: var(--status-done-ink);
-      font-weight: 600;
+    .card-footer-sep {
+      width: 1px;
+      height: 11px;
+      background: var(--border-strong);
+      display: inline-block;
+      flex-shrink: 0;
     }
 
-    .status-pill[data-status="skipped"] {
-      background: var(--status-skip-bg);
-      border-color: var(--status-skip-border);
-      color: var(--status-skip-ink);
-    }
-
-    .footer-right-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-action-link,
-    .card-action-btn {
+    .card-action-link {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--ink);
+      padding: 4px 2px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink-secondary);
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      transition: color 0.14s ease;
     }
 
-    .card-action-link:hover,
-    .card-action-btn:hover {
-      border-color: var(--ink);
-      background: var(--surface-subtle);
+    .card-action-link:hover {
+      color: var(--ink);
     }
 
     /* Empty State */
@@ -2029,33 +2047,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .drawer-nav-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 13px;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
-    }
-
-    .drawer-nav-btn:hover:not(:disabled) {
-      color: var(--ink);
-      border-color: var(--border-strong);
-      background: var(--bg-soft);
-    }
-
-    .drawer-nav-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
     }
 
     .drawer-item-summary {
@@ -2366,7 +2357,7 @@
       padding: 9px 10px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background: transparent;
       color: var(--ink-secondary);
       font-family: inherit;
       font-size: 12.5px;
@@ -2406,6 +2397,10 @@
       border-color: var(--ink);
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     .tag-input-row {
       display: flex;
       gap: 8px;
@@ -2432,12 +2427,19 @@
       padding: 0 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
-      color: var(--ink);
+      background: transparent;
+      color: var(--ink-secondary);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tag-add-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--bg-soft);
     }
 
     .drawer-tags {
@@ -2506,13 +2508,20 @@
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
       background: transparent;
-      color: var(--ink);
+      color: var(--ink-secondary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--bg-soft);
     }
 
     /* Confirm Modal */
@@ -2816,14 +2825,14 @@
         <path d="m21 21-4.3-4.3"></path>
         <path d="M8 11h6"></path>
       </svg>
-      <h2 class="empty-title">没有找到匹配的收藏条目</h2>
-      <p class="empty-desc">尝试换一个关键词，或清空当前的分类、内容类型与状态筛选。</p>
+      <h2 class="empty-title" id="emptyTitle">没有找到匹配的收藏条目</h2>
+      <p class="empty-desc" id="emptyDesc">尝试换一个关键词，或清空当前的分类、内容类型与状态筛选。</p>
       <button type="button" class="reset-btn" id="resetFiltersBtn">重置全部筛选</button>
     </div>
 
     <footer class="footer">
       <div class="footer-top">
-        <div>
+        <div id="footerNotice">
           <strong>演示数据说明：</strong>当前展示 16 条虚构示例数据（覆盖抖音、X、YouTube 与四大分类）；所有状态、标签与笔记仅保存在浏览器本地（localStorage），无任何外部上报或依赖。</div>
         <div class="footer-actions">
           <button type="button" class="footer-btn" id="exportMdBtn">导出筛选 Markdown</button>
@@ -2875,8 +2884,6 @@
             <span id="drawerIndex">#1</span>
           </div>
           <div class="drawer-header-actions">
-            <button type="button" class="drawer-nav-btn" id="drawerPrevBtn" aria-label="上一条" title="上一条">←</button>
-            <button type="button" class="drawer-nav-btn" id="drawerNextBtn" aria-label="下一条" title="下一条">→</button>
             <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭详情抽屉">×</button>
           </div>
         </div>
@@ -2886,19 +2893,16 @@
             <h2 class="drawer-item-title" id="drawerTitle"></h2>
             <div class="drawer-item-meta">
               <span id="drawerAuthor"></span>
-              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="meta-dot" id="drawerLikesDot" aria-hidden="true">·</span>
               <span id="drawerLikes"></span>
+              <span class="meta-dot" id="drawerPubDot" aria-hidden="true" hidden>·</span>
+              <span id="drawerPublishedAt" hidden></span>
             </div>
-          </div>
-
-          <div class="drawer-meta-row">
-            <span class="drawer-section-label">发布时间</span>
-            <span class="drawer-meta-value" id="drawerPublishedAt">待补充</span>
           </div>
 
           <div class="drawer-section">
             <div class="drawer-section-head">
-              <span class="drawer-section-label">策展状态</span>
+              <span class="drawer-section-label">状态</span>
               <span class="saved-hint" id="statusSavedHint">已保存</span>
             </div>
             <div class="status-picker" id="drawerStatusPicker"></div>
@@ -2906,10 +2910,10 @@
 
           <div class="drawer-section">
             <div class="drawer-section-head">
-              <span class="drawer-section-label">自定义标签</span>
+              <span class="drawer-section-label">标签</span>
             </div>
             <div class="tag-input-row">
-              <input type="text" id="drawerTagInput" class="tag-input" placeholder="输入标签后按回车添加（如：Claude工作流）" maxlength="24" />
+              <input type="text" id="drawerTagInput" class="tag-input" placeholder="输入标签，回车添加" maxlength="24" />
               <button type="button" id="drawerTagAddBtn" class="tag-add-btn">添加</button>
             </div>
             <div class="drawer-tags" id="drawerTags"></div>
@@ -2917,22 +2921,22 @@
 
           <div class="drawer-section">
             <div class="drawer-section-head">
-              <label for="drawerNoteInput" class="drawer-section-label">个人笔记 / 核心启发</label>
+              <label for="drawerNoteInput" class="drawer-section-label">笔记</label>
               <span class="saved-hint" id="noteSavedHint">已自动保存</span>
             </div>
-            <textarea id="drawerNoteInput" class="note-textarea" placeholder="记录观看后的要点、待验证问题或与现有工作流的关联……"></textarea>
+            <textarea id="drawerNoteInput" class="note-textarea" placeholder="写点想法……"></textarea>
           </div>
         </div>
         <div class="drawer-footer">
-          <button type="button" class="btn-primary" id="copyMdBtn">
+          <button type="button" class="btn-secondary" id="copyMdBtn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
             </svg>
-            <span>复制沉淀模板 (Markdown)</span>
+            <span>复制笔记</span>
           </button>
           <a class="btn-secondary" id="drawerExternalLink" href="https://www.douyin.com" target="_blank" rel="noopener noreferrer">
-            原视频 ↗
+            原链接 ↗
           </a>
         </div>
       </div>
@@ -2969,6 +2973,12 @@
         skipped: "已跳过"
       };
       const SHORT_STATUS_LABELS = STATUS_LABELS;
+      const STATUS_DOT_SVGS = {
+        unread: '<svg class="status-dot-svg" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.35"></circle></svg>',
+        processing: '<svg class="status-dot-svg" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.35"></circle><path d="M6 1.5 A4.5 4.5 0 0 0 6 10.5 Z" fill="var(--ink)"></path></svg>',
+        done: '<svg class="status-dot-svg" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="var(--ink)"></circle></svg>',
+        skipped: '<svg class="status-dot-svg" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2.1 2.1" opacity="0.72"></circle></svg>'
+      };
       const LEGACY_STATUS_MAP = {
         "待审": "unread",
         "待查看": "unread",
@@ -3036,7 +3046,7 @@
         '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>' +
         "</svg>";
 
-      const ITEMS = [
+      const DEMO_ITEMS = [
         { id: 1, platform: "douyin", title: "把碎片化收藏整理成可检索的本地知识卡片：一套轻量工作流", author: "示例作者A", likes: 12400, likesDisplay: "1.2万", type: "图文", category: "tech", defaultStatus: "done", tags: ["AI", "工作流"], timely: false, url: "https://example.com/demo/item-1", publishedAt: "2026-12-18T19:40:00+08:00" },
         { id: 2, platform: "youtube", title: "Building Local-First Web Apps with Zero Build Tools (Full Guide)", author: "DemoCreator", likes: 48200, likesDisplay: "4.8万", type: "视频", category: "tech", defaultStatus: "processing", tags: ["前端", "开源"], timely: false, url: "https://example.com/demo/item-2", publishedAt: "2026-12-14T10:15:00+08:00" },
         { id: 3, platform: "x", title: "Thread: 7 calm UI details that make dashboards feel like native macOS apps", author: "DesignLab", likes: 6380, likesDisplay: "6,380", type: "图文", category: "tech", defaultStatus: "done", tags: ["设计", "UI"], timely: false, url: "https://example.com/demo/item-3", publishedAt: "2026-12-19T08:25:00+08:00" },
@@ -3054,6 +3064,10 @@
         { id: 15, platform: "x", title: "Limited-time autumn template bundle (expired demo announcement)", author: "SampleAccount", likes: 320, likesDisplay: "320", type: "图文", category: "tech", defaultStatus: "skipped", tags: ["限时"], timely: true, url: "https://example.com/demo/item-15", publishedAt: "2025-10-05T12:10:00+08:00" },
         { id: 16, platform: "douyin", title: "做决策前问自己这 4 个问题，大幅减少无效内耗", author: "思维示例", likes: 41000, likesDisplay: "4.1万", type: "视频", category: "cognition", defaultStatus: "unread", tags: ["决策", "认知"], timely: false, url: "https://example.com/demo/item-16", publishedAt: "2026-12-02T19:05:00+08:00" }
       ];
+
+      let ITEMS = DEMO_ITEMS.slice();
+      let isLocalMode = false;
+      const pendingSaves = new Map();
 
       const SUBTOPICS = [
         { key: "ai_agent", label: "AI", colorVar: "var(--sub-1)" },
@@ -3134,6 +3148,9 @@
         searchClear: document.getElementById("searchClear"),
         cardGrid: document.getElementById("cardGrid"),
         emptyState: document.getElementById("emptyState"),
+        emptyTitle: document.getElementById("emptyTitle"),
+        emptyDesc: document.getElementById("emptyDesc"),
+        footerNotice: document.getElementById("footerNotice"),
         resetFiltersBtn: document.getElementById("resetFiltersBtn"),
         exportMdBtn: document.getElementById("exportMdBtn"),
         exportJsonBtn: document.getElementById("exportJsonBtn"),
@@ -3148,15 +3165,15 @@
         heroTags: document.getElementById("heroTags"),
         heroAuthor: document.getElementById("heroAuthor"),
         heroLikes: document.getElementById("heroLikes"),
+        drawerPubDot: document.getElementById("drawerPubDot"),
         drawerPublishedAt: document.getElementById("drawerPublishedAt"),
         drawerBody: document.getElementById("drawerBody"),
         drawerHeaderPlatform: document.getElementById("drawerHeaderPlatform"),
         drawerItemBadges: document.getElementById("drawerItemBadges"),
         drawerTitle: document.getElementById("drawerTitle"),
         drawerAuthor: document.getElementById("drawerAuthor"),
+        drawerLikesDot: document.getElementById("drawerLikesDot"),
         drawerLikes: document.getElementById("drawerLikes"),
-        drawerPrevBtn: document.getElementById("drawerPrevBtn"),
-        drawerNextBtn: document.getElementById("drawerNextBtn"),
         drawerClose: document.getElementById("drawerClose"),
         drawerIndex: document.getElementById("drawerIndex"),
         drawerStatusPicker: document.getElementById("drawerStatusPicker"),
@@ -3247,10 +3264,98 @@
         };
       }
 
-      function updateMeta(id, patch) {
+      function flushSave(id) {
+        const entry = pendingSaves.get(id);
+        if (!entry) return;
+        clearTimeout(entry.timer);
+        pendingSaves.delete(id);
+        const payload = entry.patch;
+        fetch("/api/items/" + encodeURIComponent(id), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            if (data && data.item) {
+              const idx = ITEMS.findIndex((i) => i.id === id);
+              if (idx >= 0) ITEMS[idx] = data.item;
+            }
+          })
+          .catch(() => {
+            showToast("保存到本地清单失败，请检查本地服务是否在运行");
+          });
+      }
+
+      function persistRemotePatch(id, patch, debounceMs) {
+        const existing = pendingSaves.get(id);
+        const merged = Object.assign({}, existing ? existing.patch : {}, patch);
+        if (existing) clearTimeout(existing.timer);
+        if (debounceMs > 0) {
+          const timer = setTimeout(() => flushSave(id), debounceMs);
+          pendingSaves.set(id, { patch: merged, timer });
+        } else {
+          pendingSaves.set(id, { patch: merged, timer: null });
+          flushSave(id);
+        }
+      }
+
+      function hydrateLocalItems(list) {
+        ITEMS = Array.isArray(list) ? list : [];
+        const nextCuration = {};
+        ITEMS.forEach((item) => {
+          nextCuration[String(item.id)] = {
+            status: normalizeStatus(item.status || item.defaultStatus),
+            note: typeof item.note === "string" ? item.note : "",
+            tags: Array.isArray(item.tags) ? item.tags.slice() : []
+          };
+        });
+        state.curation = nextCuration;
+      }
+
+      async function syncFromLocalServer(silent) {
+        if (!/^https?:$/i.test(window.location.protocol)) return false;
+        try {
+          const res = await fetch("/api/items", { cache: "no-store" });
+          if (!res.ok) return false;
+          const data = await res.json();
+          if (!data || !Array.isArray(data.items)) return false;
+          isLocalMode = true;
+          hydrateLocalItems(data.items);
+          if (el.footerNotice) {
+            el.footerNotice.innerHTML =
+              "<strong>本地清单模式：</strong>所有收藏、状态、标签与个人消化笔记均实时保存在电脑本地清单文件中（不会上传或混入公开仓库）。";
+          }
+          if (el.resetLocalBtn) el.resetLocalBtn.style.display = "none";
+          render();
+          if (state.activeItemId != null) {
+            if (ITEMS.some((i) => i.id === state.activeItemId)) {
+              renderSpotlightContent(state.activeItemId);
+            } else {
+              closeSpotlight();
+            }
+          }
+          return true;
+        } catch (err) {
+          if (!silent && isLocalMode) showToast("无法连接本地清单服务");
+          return false;
+        }
+      }
+
+      function updateMeta(id, patch, opts) {
         const key = String(id);
         state.curation[key] = Object.assign({}, getMeta(id), patch);
-        saveCuration();
+        if (isLocalMode) {
+          const found = ITEMS.find((i) => i.id === Number(id));
+          if (found) Object.assign(found, patch);
+          const debounceMs = opts && typeof opts.debounceMs === "number" ? opts.debounceMs : 0;
+          persistRemotePatch(Number(id), patch, debounceMs);
+        } else {
+          saveCuration();
+        }
       }
 
       function showToast(msg) {
@@ -3494,6 +3599,7 @@
         const q = state.search.trim().toLowerCase();
         if (q) {
           const hay = [
+            item.uid || "",
             item.title,
             item.author,
             item.category,
@@ -3505,6 +3611,7 @@
             item.timely ? "含时效性" : "常规",
             meta.status,
             STATUS_LABELS[meta.status] || meta.status,
+            item.summary || "",
             meta.note,
             meta.tags.join(" ")
           ].join(" ").toLowerCase();
@@ -3537,11 +3644,14 @@
 
       function getFilteredOrderedItems() {
         const filtered = ITEMS.filter((item) => matchesFilters(item));
+        const skipRank = (item) => (getMeta(item.id).status === "skipped" ? 1 : 0);
         if (state.sort === "likes-desc") {
-          return filtered.slice().sort((a, b) => b.likes - a.likes || a.id - b.id);
+          return filtered.slice().sort((a, b) => skipRank(a) - skipRank(b) || b.likes - a.likes || a.id - b.id);
         }
         if (state.sort === "latest") {
           return filtered.slice().sort((a, b) => {
+            const sr = skipRank(a) - skipRank(b);
+            if (sr !== 0) return sr;
             const ta = parsePublishedAt(a.publishedAt);
             const tb = parsePublishedAt(b.publishedAt);
             if (ta === null && tb === null) return a.id - b.id;
@@ -3550,7 +3660,7 @@
             return tb - ta || a.id - b.id;
           });
         }
-        return filtered;
+        return filtered.slice().sort((a, b) => skipRank(a) - skipRank(b));
       }
 
       function closeAllDropdowns(exceptWrap) {
@@ -3644,6 +3754,17 @@
 
         if (ordered.length === 0) {
           el.cardGrid.innerHTML = "";
+          if (el.emptyTitle && el.emptyDesc && el.resetFiltersBtn) {
+            if (isLocalMode && ITEMS.length === 0) {
+              el.emptyTitle.textContent = "收藏库还是空的";
+              el.emptyDesc.textContent = "抓到第一批抖音、X 或 YouTube 收藏放进本地清单后，就会自动显示在这里。";
+              el.resetFiltersBtn.style.display = "none";
+            } else {
+              el.emptyTitle.textContent = "没有找到匹配的收藏条目";
+              el.emptyDesc.textContent = "尝试换一个关键词，或清空当前的分类、内容类型与状态筛选。";
+              el.resetFiltersBtn.style.display = "";
+            }
+          }
           el.emptyState.classList.add("visible");
           return;
         }
@@ -3684,7 +3805,6 @@
             '<div class="card-top">' +
             '<div class="badge-group">' +
             '<span class="badge badge-platform">' + (PLATFORM_BADGE_SVGS[item.platform] || DOUYIN_SVG) + "<span>" + escapeHtml(PLATFORM_LABELS[item.platform] || item.platform) + "</span></span>" +
-            '<span class="badge">' + escapeHtml(item.type) + "</span>" +
             '<span class="badge">' + escapeHtml(CATEGORY_LABELS[item.category] || item.category) + "</span>" +
             timelyHtml +
             "</div>" +
@@ -3698,18 +3818,19 @@
             userStripHtml +
             '<div class="card-author-row">' +
             '<button type="button" class="author author-btn" data-filter-author="' + escapeHtml(item.author) + '" title="点击筛选 @' + escapeHtml(item.author) + '">@' + escapeHtml(item.author) + "</button>" +
-            '<span class="meta-dot" aria-hidden="true">·</span>' +
-            '<span class="likes" title="点赞数">' + escapeHtml(item.likesDisplay) + " 赞</span>" +
+            (Number(item.likes) > 0
+              ? '<span class="meta-dot" aria-hidden="true">·</span>' +
+                '<span class="likes" title="点赞数">' + escapeHtml(item.likesDisplay) + " 赞</span>"
+              : "") +
             "</div>" +
             "</div>" +
             '<div class="kcard-layer-fg card-footer">' +
-            '<button type="button" class="status-pill" data-cycle-id="' + item.id + '" data-status="' + escapeHtml(meta.status) + '" title="点击切换策展状态">' +
-            escapeHtml(SHORT_STATUS_LABELS[meta.status]) +
+            '<button type="button" class="status-pill" data-cycle-id="' + item.id + '" data-status="' + escapeHtml(meta.status) + '" title="点击切换状态">' +
+            (STATUS_DOT_SVGS[meta.status] || STATUS_DOT_SVGS.unread) +
+            "<span>" + escapeHtml(SHORT_STATUS_LABELS[meta.status]) + "</span>" +
             "</button>" +
-            '<div class="footer-right-actions">' +
-            '<button type="button" class="card-action-btn" data-open-spotlight="' + item.id + '">审阅笔记</button>' +
-            '<a class="card-action-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">原视频 ↗</a>' +
-            "</div>" +
+            '<span class="card-footer-sep" aria-hidden="true"></span>' +
+            '<a class="card-action-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + (item.type === "图文" ? "原图文 ↗" : "原视频 ↗") + "</a>" +
             "</div>" +
             "</article>" +
             "</div>"
@@ -3759,14 +3880,6 @@
             }
           });
         });
-
-        el.cardGrid.querySelectorAll("[data-open-spotlight]").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const id = Number(btn.getAttribute("data-open-spotlight"));
-            openSpotlight(id, btn.closest(".kcard"));
-          });
-        });
       }
 
       function renderSpotlightContent(id) {
@@ -3775,12 +3888,14 @@
         const meta = getMeta(id);
 
         el.drawerIndex.textContent = "#" + item.id;
+        el.drawerIndex.title = item.uid ? "唯一指纹：" + item.uid : "";
         el.heroCard.setAttribute("data-platform", item.platform || "douyin");
         const markSvg = CORNER_MARK_SVGS[item.platform] || CORNER_MARK_SVGS.douyin;
         el.heroCornerMark.innerHTML = markSvg;
         el.heroCornerMarkSheen.innerHTML = markSvg;
         el.heroTitle.textContent = item.title;
         el.drawerExternalLink.href = item.url;
+        el.drawerExternalLink.textContent = item.type === "图文" ? "原图文 ↗" : "原视频 ↗";
         el.heroStatusBadge.textContent = SHORT_STATUS_LABELS[meta.status];
 
         el.heroBadges.innerHTML =
@@ -3794,13 +3909,29 @@
         el.heroAuthor.textContent = "@" + item.author;
 
         el.heroLikes.textContent = item.likesDisplay + " 赞";
-        if (el.drawerPublishedAt) {
-          el.drawerPublishedAt.textContent = formatPublishedFull(item.publishedAt);
+        if (el.drawerPublishedAt && el.drawerPubDot) {
+          const pubShort = formatPublishedCard(item.publishedAt);
+          if (pubShort) {
+            el.drawerPubDot.hidden = false;
+            el.drawerPublishedAt.hidden = false;
+            el.drawerPublishedAt.textContent = "发布 " + pubShort;
+            el.drawerPublishedAt.title = "发布时间：" + formatPublishedFull(item.publishedAt);
+          } else {
+            el.drawerPubDot.hidden = true;
+            el.drawerPublishedAt.hidden = true;
+            el.drawerPublishedAt.textContent = "";
+            el.drawerPublishedAt.title = "";
+          }
         }
         if (el.spotlightModal) el.spotlightModal.setAttribute("data-platform", item.platform || "douyin");
         if (el.drawerTitle) el.drawerTitle.textContent = item.title;
         if (el.drawerAuthor) el.drawerAuthor.textContent = "@" + item.author;
-        if (el.drawerLikes) el.drawerLikes.textContent = item.likesDisplay + " 赞";
+        if (el.drawerLikes && el.drawerLikesDot) {
+          const hasLikes = Number(item.likes) > 0;
+          el.drawerLikesDot.hidden = !hasLikes;
+          el.drawerLikes.hidden = !hasLikes;
+          el.drawerLikes.textContent = hasLikes ? item.likesDisplay + " 赞" : "";
+        }
         if (el.drawerHeaderPlatform) {
           const plat = item.platform || "douyin";
           const pName = plat === "youtube" ? "YouTube" : plat === "x" ? "X" : "抖音";
@@ -3811,13 +3942,8 @@
           const catLabel = CATEGORY_LABELS[item.category] || item.category;
           el.drawerItemBadges.innerHTML =
             '<span class="badge">' + escapeHtml(catLabel) + "</span>" +
-            (item.timely ? '<span class="badge badge-timely">含时效性</span>' : "") +
-            '<span class="badge">' + escapeHtml(SHORT_STATUS_LABELS[meta.status] || meta.status) + "</span>";
+            (item.timely ? '<span class="badge badge-timely">含时效性</span>' : "");
         }
-        const orderedNav = getFilteredOrderedItems();
-        const navIdx = orderedNav.findIndex((x) => x.id === id);
-        if (el.drawerPrevBtn) el.drawerPrevBtn.disabled = navIdx <= 0;
-        if (el.drawerNextBtn) el.drawerNextBtn.disabled = navIdx < 0 || navIdx >= orderedNav.length - 1;
 
         el.drawerStatusPicker.innerHTML = CURATION_STATUSES.map((st) => {
           const active = meta.status === st ? " active" : "";
@@ -3940,23 +4066,9 @@
         document.body.classList.add("modal-open");
       }
 
-      function navigateDrawer(delta) {
-        if (state.activeItemId == null) return;
-        const ordered = getFilteredOrderedItems();
-        const idx = ordered.findIndex((x) => x.id === state.activeItemId);
-        if (idx < 0) return;
-        const nextIdx = idx + delta;
-        if (nextIdx < 0 || nextIdx >= ordered.length) return;
-        const nextItem = ordered[nextIdx];
-        const nextCard = el.cardGrid.querySelector('[data-card-id="' + nextItem.id + '"]');
-        openSpotlight(nextItem.id, nextCard, delta);
-        if (nextCard && typeof nextCard.scrollIntoView === "function") {
-          nextCard.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion ? "auto" : "smooth" });
-        }
-      }
-
       function closeSpotlight() {
         if (state.activeItemId == null && !el.spotlightBackdrop.classList.contains("open")) return;
+        if (isLocalMode && state.activeItemId != null) flushSave(state.activeItemId);
         clearFlipTimer();
         state.isClosing = true;
         el.spotlightBackdrop.classList.remove("open");
@@ -3990,18 +4102,32 @@
         const meta = getMeta(item.id);
         const tagLine = meta.tags.length > 0 ? meta.tags.map((t) => "`#" + t + "`").join(" ") : "无";
         const noteText = meta.note.trim() ? meta.note.trim() : "（待展开提炼）";
-        return [
+        const lines = [
           "### " + item.title,
-          "- **来源平台**：" + (PLATFORM_LABELS[item.platform] || item.platform),
+          "- **来源平台**：" + (PLATFORM_LABELS[item.platform] || item.platform)
+        ];
+        if (item.uid) {
+          lines.push("- **唯一指纹**：`" + item.uid + "`");
+        }
+        lines.push(
           "- **作者**：" + item.author,
           "- **形式 / 分类**：" + item.type + " · " + (CATEGORY_LABELS[item.category] || item.category) + " (`" + item.category + "`)" + (item.timely ? " · 含时效性" : ""),
           "- **点赞数**：" + item.likesDisplay,
-          "- **发布时间**：" + formatPublishedFull(item.publishedAt),
+          "- **发布时间**：" + formatPublishedFull(item.publishedAt)
+        );
+        if (item.capturedAt) {
+          lines.push("- **收录时间**：" + formatPublishedFull(item.capturedAt));
+        }
+        lines.push(
           "- **策展状态**：" + (STATUS_LABELS[meta.status] || meta.status) + " (`" + meta.status + "`)",
           "- **标签**：" + tagLine,
-          "- **原链接**：" + item.url,
-          "- **个人笔记**：" + noteText
-        ].join("\n");
+          "- **原链接**：" + item.url
+        );
+        if (typeof item.summary === "string" && item.summary.trim()) {
+          lines.push("- **内容简介**：" + item.summary.trim());
+        }
+        lines.push("- **个人笔记**：" + noteText);
+        return lines.join("\n");
       }
 
       function downloadFile(filename, content, mime) {
@@ -4112,8 +4238,6 @@
         });
 
         el.drawerClose.addEventListener("click", closeSpotlight);
-        if (el.drawerPrevBtn) el.drawerPrevBtn.addEventListener("click", () => navigateDrawer(-1));
-        if (el.drawerNextBtn) el.drawerNextBtn.addEventListener("click", () => navigateDrawer(1));
         el.spotlightBackdrop.addEventListener("click", (e) => {
           if (e.target === el.spotlightBackdrop) closeSpotlight();
         });
@@ -4128,15 +4252,25 @@
 
         el.drawerNoteInput.addEventListener("input", (e) => {
           if (state.activeItemId == null) return;
-          updateMeta(state.activeItemId, { note: e.target.value });
+          updateMeta(state.activeItemId, { note: e.target.value }, { debounceMs: 280 });
           flashHint(el.noteSavedHint, "note");
           render();
+        });
+
+        el.drawerNoteInput.addEventListener("blur", () => {
+          if (isLocalMode && state.activeItemId != null) flushSave(state.activeItemId);
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && isLocalMode && document.activeElement !== el.drawerNoteInput && pendingSaves.size === 0) {
+            syncFromLocalServer(true);
+          }
         });
 
         el.copyMdBtn.addEventListener("click", () => {
           if (state.activeItemId == null) return;
           const item = ITEMS.find((i) => i.id === state.activeItemId);
-          if (item) copyTextSafe(buildMarkdownBlock(item), "已复制 Markdown 沉淀模板");
+          if (item) copyTextSafe(buildMarkdownBlock(item), "已复制笔记");
         });
 
         const stripExportBtn = document.getElementById("stripExportBtn");
@@ -4214,6 +4348,7 @@
       renderDistributionChart();
       bindEvents();
       render();
+      syncFromLocalServer(true);
     })();
   </script>
 </body>

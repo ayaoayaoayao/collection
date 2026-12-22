@@ -17,3 +17,6 @@ Thumbs.db
 
 # Dependencies
 node_modules/
+
+# Local private data (never commit to public repo)
+data/
