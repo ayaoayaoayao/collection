@@ -132,7 +132,7 @@ function writeMessage(msg: unknown): void {
 }
 
 function toolOk(data: unknown) {
-  return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+  return { content: [{ type: "text", text: JSON.stringify(data) }] };
 }
 
 function toolErr(message: string) {
@@ -241,10 +241,11 @@ let buffer = "";
 process.stdin.setEncoding("utf8");
 process.stdin.on("data", (chunk: string) => {
   buffer += chunk;
+  let start = 0;
   let newlineIdx: number;
-  while ((newlineIdx = buffer.indexOf("\n")) >= 0) {
-    const line = buffer.slice(0, newlineIdx).trim();
-    buffer = buffer.slice(newlineIdx + 1);
+  while ((newlineIdx = buffer.indexOf("\n", start)) >= 0) {
+    const line = buffer.slice(start, newlineIdx).trim();
+    start = newlineIdx + 1;
     if (!line) continue;
     try {
       handleRpcMessage(JSON.parse(line));
@@ -252,5 +253,6 @@ process.stdin.on("data", (chunk: string) => {
       console.error("Invalid JSON-RPC line:", err);
     }
   }
+  if (start > 0) buffer = buffer.slice(start);
 });
 process.stdin.resume();

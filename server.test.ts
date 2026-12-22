@@ -1,5 +1,5 @@
 import { describe, expect, test, afterAll } from "bun:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { computeFingerprint, handleRequest } from "./server";
@@ -257,5 +257,163 @@ describe("Collection local REST CRUD & dictionary", () => {
 
     const del = JSON.parse(byId.get(9).result.content[0].text);
     expect(del.total).toBe(0);
+  });
+
+  test("invalidates in-memory cache immediately on external file writes (simulating MCP process)", async () => {
+    const extDataFile = join(tmpDir, "ext-items.json");
+    const initReq = new Request("http://127.0.0.1:3847/api/items");
+    const r0 = await handleRequest(initReq, extDataFile);
+    expect(r0.status).toBe(200);
+    const etag0 = r0.headers.get("etag");
+    expect(etag0).toBeTruthy();
+    expect((await r0.json()).items).toEqual([]);
+
+    // Simulate another process (mcp.ts) atomically rewriting the JSON file
+    const extItem = {
+      id: 42,
+      uid: "yt_extSync0001",
+      platform: "youtube",
+      title: "外部进程写入的新视频",
+      author: "ExtAuthor",
+      likes: 88,
+      likesDisplay: "88",
+      type: "视频",
+      category: "tech",
+      status: "unread",
+      defaultStatus: "unread",
+      tags: ["缓存验证"],
+      timely: false,
+      url: "https://www.youtube.com/watch?v=extSync0001",
+      summary: "外部写入",
+      note: "",
+      publishedAt: "2026-12-22T12:00:00+08:00",
+      capturedAt: "2026-12-22T12:00:00+08:00",
+      updatedAt: "2026-12-22T12:00:00+08:00",
+    };
+    const tmpWrite = `${extDataFile}.exttmp`;
+    writeFileSync(tmpWrite, JSON.stringify([extItem], null, 2) + "\n", "utf8");
+    renameSync(tmpWrite, extDataFile);
+
+    const r1 = await handleRequest(new Request("http://127.0.0.1:3847/api/items"), extDataFile);
+    expect(r1.status).toBe(200);
+    const etag1 = r1.headers.get("etag");
+    expect(etag1).toBeTruthy();
+    expect(etag1).not.toBe(etag0);
+    const b1 = await r1.json();
+    expect(b1.items.length).toBe(1);
+    expect(b1.items[0].uid).toBe("yt_extSync0001");
+
+    const statsRes = await handleRequest(new Request("http://127.0.0.1:3847/api/stats"), extDataFile);
+    expect(statsRes.status).toBe(200);
+    expect((await statsRes.json()).total).toBe(1);
+
+    const itemRes = await handleRequest(new Request("http://127.0.0.1:3847/api/items/yt_extSync0001"), extDataFile);
+    expect(itemRes.status).toBe(200);
+    expect((await itemRes.json()).item.title).toBe("外部进程写入的新视频");
+  });
+
+  test("serves ETag/304 and gzip responses for index.html and /api/items", async () => {
+    const gzDataFile = join(tmpDir, "gz-items.json");
+    const bigItems = Array.from({ length: 10 }, (_, i) => ({
+      id: i + 1,
+      uid: `yt_gz${String(i).padStart(6, "0")}`,
+      platform: "youtube",
+      title: `Gzip 测试条目 ${i + 1}`,
+      author: "GzipAuthor",
+      likes: 100 + i,
+      likesDisplay: String(100 + i),
+      type: "视频",
+      category: "tech",
+      status: "unread",
+      defaultStatus: "unread",
+      tags: [],
+      timely: false,
+      url: `https://www.youtube.com/watch?v=gz${String(i).padStart(6, "0")}`,
+      summary: "这是一段足够长的摘要用于触发超过 1024 字节的 gzip 压缩传输验证。".repeat(3),
+      note: "",
+      publishedAt: null,
+      capturedAt: "2026-12-22T12:00:00+08:00",
+      updatedAt: "2026-12-22T12:00:00+08:00",
+    }));
+    writeFileSync(gzDataFile, JSON.stringify(bigItems, null, 2) + "\n", "utf8");
+
+    // index.html gzip + 304
+    const htmlRes = await handleRequest(
+      new Request("http://127.0.0.1:3847/", { headers: { "Accept-Encoding": "gzip, br" } }),
+      gzDataFile
+    );
+    expect(htmlRes.status).toBe(200);
+    expect(htmlRes.headers.get("content-encoding")).toBe("gzip");
+    const htmlEtag = htmlRes.headers.get("etag")!;
+    expect(htmlEtag).toBeTruthy();
+
+    const html304 = await handleRequest(
+      new Request("http://127.0.0.1:3847/", { headers: { "If-None-Match": htmlEtag } }),
+      gzDataFile
+    );
+    expect(html304.status).toBe(304);
+
+    // /api/items gzip + 304
+    const itemsRes = await handleRequest(
+      new Request("http://127.0.0.1:3847/api/items", { headers: { "Accept-Encoding": "gzip" } }),
+      gzDataFile
+    );
+    expect(itemsRes.status).toBe(200);
+    expect(itemsRes.headers.get("content-encoding")).toBe("gzip");
+    const itemsEtag = itemsRes.headers.get("etag")!;
+    expect(itemsEtag).toBeTruthy();
+    const gunzipped = new TextDecoder().decode(Bun.gunzipSync(new Uint8Array(await itemsRes.arrayBuffer())));
+    expect(JSON.parse(gunzipped).items.length).toBe(10);
+
+    const items304 = await handleRequest(
+      new Request("http://127.0.0.1:3847/api/items", { headers: { "If-None-Match": itemsEtag } }),
+      gzDataFile
+    );
+    expect(items304.status).toBe(304);
+
+    const stats304 = await handleRequest(
+      new Request("http://127.0.0.1:3847/api/stats", { headers: { "If-None-Match": itemsEtag } }),
+      gzDataFile
+    );
+    expect(stats304.status).toBe(304);
+  });
+
+  test("failed PATCH validation never mutates cached item state", async () => {
+    const patchFile = join(tmpDir, "patch-guard.json");
+    const createRes = await handleRequest(
+      new Request("http://127.0.0.1:3847/api/items", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          platform: "youtube",
+          title: "不可被脏改的条目",
+          url: "https://www.youtube.com/watch?v=safeCache01",
+          category: "tech",
+          status: "unread",
+        }),
+      }),
+      patchFile
+    );
+    expect(createRes.status).toBe(201);
+    const id = (await createRes.json()).inserted[0].id;
+
+    // Valid status + invalid category must return 400 and leave cached status as "unread"
+    const badPatch = await handleRequest(
+      new Request(`http://127.0.0.1:3847/api/items/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "done", category: "nonexistent_category" }),
+      }),
+      patchFile
+    );
+    expect(badPatch.status).toBe(400);
+
+    const check = await handleRequest(new Request(`http://127.0.0.1:3847/api/items/${id}`), patchFile);
+    const body = await check.json();
+    expect(body.item.status).toBe("unread");
+    expect(body.item.defaultStatus).toBe("unread");
+
+    const disk = JSON.parse(readFileSync(patchFile, "utf8"));
+    expect(disk[0].status).toBe("unread");
   });
 });

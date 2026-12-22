@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync, statSync, writeFileSync, renameSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 export const DICTIONARY = {
@@ -141,26 +141,164 @@ function isOneOf<T extends readonly string[]>(arr: T, val: unknown): val is T[nu
   return typeof val === "string" && arr.includes(val);
 }
 
-export function readItems(dataFile = getDataFilePath()): CollectionItem[] {
-  if (!existsSync(dataFile)) {
-    mkdirSync(dirname(dataFile), { recursive: true });
-    writeFileSync(dataFile, "[]\n", "utf8");
-    return [];
+interface StatsObj {
+  total: number;
+  byStatus: Record<string, number>;
+  byCategory: Record<string, number>;
+  byPlatform: Record<string, number>;
+}
+
+interface StoreSnapshot {
+  ino: bigint;
+  mtimeNs: bigint;
+  size: bigint;
+  etag: string;
+  items: CollectionItem[];
+  byId: Map<number, CollectionItem>;
+  byUid: Map<string, CollectionItem>;
+  idxById: Map<number, number>;
+  idxByUid: Map<string, number>;
+  searchIndex: string[];
+  stats: StatsObj;
+  itemsJsonBytes: Uint8Array;
+  itemsGzipBytes: Uint8Array | null;
+  statsJsonBytes: Uint8Array;
+  healthJsonBytes: Uint8Array;
+}
+
+interface HtmlSnapshot {
+  ino: bigint;
+  mtimeNs: bigint;
+  size: bigint;
+  etag: string;
+  raw: Uint8Array;
+  gzip: Uint8Array;
+}
+
+const storeCache = new Map<string, StoreSnapshot>();
+let htmlCache: HtmlSnapshot | null = null;
+const DICTIONARY_JSON_BYTES = Buffer.from(JSON.stringify(DICTIONARY));
+
+function makeEtag(st: { ino: bigint; mtimeNs: bigint; size: bigint }): string {
+  return `"${st.ino.toString(36)}-${st.mtimeNs.toString(36)}-${st.size.toString(36)}"`;
+}
+
+function buildSnapshot(
+  dataFile: string,
+  items: CollectionItem[],
+  st: { ino: bigint; mtimeNs: bigint; size: bigint }
+): StoreSnapshot {
+  const byId = new Map<number, CollectionItem>();
+  const byUid = new Map<string, CollectionItem>();
+  const idxById = new Map<number, number>();
+  const idxByUid = new Map<string, number>();
+  const searchIndex = new Array<string>(items.length);
+  const byStatus: Record<string, number> = Object.fromEntries(DICTIONARY.statuses.map((k) => [k, 0]));
+  const byCategory: Record<string, number> = Object.fromEntries(DICTIONARY.categories.map((k) => [k, 0]));
+  const byPlatform: Record<string, number> = Object.fromEntries(DICTIONARY.platforms.map((k) => [k, 0]));
+
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    byId.set(item.id, item);
+    idxById.set(item.id, i);
+    if (item.uid) {
+      byUid.set(item.uid, item);
+      idxByUid.set(item.uid, i);
+    }
+    searchIndex[i] = [item.uid, item.title, item.author, item.summary, item.note, ...(item.tags || [])]
+      .join(" ")
+      .toLowerCase();
+    byStatus[item.status] = (byStatus[item.status] || 0) + 1;
+    byCategory[item.category] = (byCategory[item.category] || 0) + 1;
+    byPlatform[item.platform] = (byPlatform[item.platform] || 0) + 1;
   }
+
+  const stats: StatsObj = { total: items.length, byStatus, byCategory, byPlatform };
+  return {
+    ino: st.ino,
+    mtimeNs: st.mtimeNs,
+    size: st.size,
+    etag: makeEtag(st),
+    items,
+    byId,
+    byUid,
+    idxById,
+    idxByUid,
+    searchIndex,
+    stats,
+    itemsJsonBytes: Buffer.from(JSON.stringify({ items })),
+    itemsGzipBytes: null,
+    statsJsonBytes: Buffer.from(JSON.stringify(stats)),
+    healthJsonBytes: Buffer.from(JSON.stringify({ ok: true, count: items.length, dataFile })),
+  };
+}
+
+function getStoreSnapshot(dataFile = getDataFilePath()): StoreSnapshot {
+  let st: { ino: bigint; mtimeNs: bigint; size: bigint };
+  try {
+    st = statSync(dataFile, { bigint: true });
+  } catch (err) {
+    if (err && typeof err === "object" && "code" in err && (err as { code?: string }).code === "ENOENT") {
+      mkdirSync(dirname(dataFile), { recursive: true });
+      writeFileSync(dataFile, "[]\n", "utf8");
+      st = statSync(dataFile, { bigint: true });
+    } else if (!existsSync(dataFile)) {
+      mkdirSync(dirname(dataFile), { recursive: true });
+      writeFileSync(dataFile, "[]\n", "utf8");
+      st = statSync(dataFile, { bigint: true });
+    } else {
+      throw err;
+    }
+  }
+
+  const cached = storeCache.get(dataFile);
+  if (cached && cached.ino === st.ino && cached.mtimeNs === st.mtimeNs && cached.size === st.size) {
+    return cached;
+  }
+
+  let items: CollectionItem[] = [];
   try {
     const raw = readFileSync(dataFile, "utf8").trim();
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.map((item) => {
-      if (item && typeof item === "object" && !item.uid && isOneOf(DICTIONARY.platforms, item.platform)) {
-        return { ...item, uid: computeFingerprint(item.platform, item.url || "", item.title || "", item.author || "") };
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        items = parsed.map((item) => {
+          if (item && typeof item === "object" && !item.uid && isOneOf(DICTIONARY.platforms, item.platform)) {
+            return { ...item, uid: computeFingerprint(item.platform, item.url || "", item.title || "", item.author || "") };
+          }
+          return item;
+        });
       }
-      return item;
-    });
+    }
   } catch {
-    return [];
+    items = [];
   }
+
+  const snap = buildSnapshot(dataFile, items, st);
+  storeCache.set(dataFile, snap);
+  return snap;
+}
+
+function getHtmlSnapshot(): HtmlSnapshot {
+  const st = statSync(INDEX_HTML_PATH, { bigint: true });
+  if (htmlCache && htmlCache.ino === st.ino && htmlCache.mtimeNs === st.mtimeNs && htmlCache.size === st.size) {
+    return htmlCache;
+  }
+  const raw = readFileSync(INDEX_HTML_PATH);
+  const gzip = Bun.gzipSync(raw);
+  htmlCache = {
+    ino: st.ino,
+    mtimeNs: st.mtimeNs,
+    size: st.size,
+    etag: makeEtag(st),
+    raw,
+    gzip,
+  };
+  return htmlCache;
+}
+
+export function readItems(dataFile = getDataFilePath()): CollectionItem[] {
+  return getStoreSnapshot(dataFile).items.slice();
 }
 
 export function writeItems(items: CollectionItem[], dataFile = getDataFilePath()): void {
@@ -168,6 +306,8 @@ export function writeItems(items: CollectionItem[], dataFile = getDataFilePath()
   const tmp = `${dataFile}.tmp.${process.pid}.${Date.now()}`;
   writeFileSync(tmp, JSON.stringify(items, null, 2) + "\n", "utf8");
   renameSync(tmp, dataFile);
+  const st = statSync(dataFile, { bigint: true });
+  storeCache.set(dataFile, buildSnapshot(dataFile, items, st));
 }
 
 export function validateNewItem(input: Record<string, unknown>, nextId: number): { ok: true; item: CollectionItem } | { ok: false; error: string } {
@@ -234,34 +374,48 @@ export function listFilteredItems(
   filter: { status?: string; platform?: string; category?: string; q?: string; limit?: number } = {},
   dataFile = getDataFilePath()
 ): CollectionItem[] {
-  let items = readItems(dataFile);
-  if (filter.status) items = items.filter((i) => i.status === filter.status);
-  if (filter.platform) items = items.filter((i) => i.platform === filter.platform);
-  if (filter.category) items = items.filter((i) => i.category === filter.category);
+  const snap = getStoreSnapshot(dataFile);
+  const status = filter.status;
+  const platform = filter.platform;
+  const category = filter.category;
   const q = (filter.q || "").trim().toLowerCase();
-  if (q) {
-    items = items.filter((i) =>
-      [i.uid, i.title, i.author, i.summary, i.note, ...(i.tags || [])].join(" ").toLowerCase().includes(q)
-    );
+  const maxLimit = typeof filter.limit === "number" && filter.limit > 0 ? Math.floor(filter.limit) : 0;
+
+  if (!status && !platform && !category && !q && maxLimit === 0) {
+    return snap.items.slice();
   }
-  if (typeof filter.limit === "number" && filter.limit > 0) {
-    items = items.slice(0, Math.floor(filter.limit));
+
+  const out: CollectionItem[] = [];
+  const items = snap.items;
+  const searchIndex = snap.searchIndex;
+  for (let idx = 0; idx < items.length; idx++) {
+    const item = items[idx];
+    if (status && item.status !== status) continue;
+    if (platform && item.platform !== platform) continue;
+    if (category && item.category !== category) continue;
+    if (q && !searchIndex[idx].includes(q)) continue;
+    out.push(item);
+    if (maxLimit > 0 && out.length === maxLimit) break;
   }
-  return items;
+  return out;
 }
 
-function findItemIndex(items: CollectionItem[], key: string | number): number {
+function findSnapshotIndex(snap: StoreSnapshot, key: string | number): number {
   const s = String(key ?? "").trim();
   if (!s) return -1;
-  return /^\d+$/.test(s)
-    ? items.findIndex((i) => i.id === Number(s))
-    : items.findIndex((i) => i.uid === s);
+  if (/^\d+$/.test(s)) {
+    const idx = snap.idxById.get(Number(s));
+    return idx === undefined ? -1 : idx;
+  }
+  const idx = snap.idxByUid.get(s);
+  return idx === undefined ? -1 : idx;
 }
 
 export function getItemByKey(key: string | number, dataFile = getDataFilePath()): CollectionItem | null {
-  const items = readItems(dataFile);
-  const idx = findItemIndex(items, key);
-  return idx >= 0 ? items[idx] : null;
+  const s = String(key ?? "").trim();
+  if (!s) return null;
+  const snap = getStoreSnapshot(dataFile);
+  return (/^\d+$/.test(s) ? snap.byId.get(Number(s)) : snap.byUid.get(s)) ?? null;
 }
 
 export function addItemsBatch(
@@ -270,32 +424,38 @@ export function addItemsBatch(
 ):
   | { ok: true; inserted: CollectionItem[]; skipped: Array<{ uid?: string; url: string; title?: string; reason: string }>; total: number }
   | { ok: false; error: string } {
-  const existing = readItems(dataFile);
-  const seenUids = new Set(existing.map((i) => i.uid).filter(Boolean));
+  const snap = getStoreSnapshot(dataFile);
+  const existing = snap.items;
+  const batchUids = new Set<string>();
   const seenUrls = new Set(existing.map((i) => normalizeUrl(i.url)).filter(Boolean));
-  let maxId = existing.reduce((m, i) => Math.max(m, Number(i.id) || 0), 0);
+  let maxId = 0;
+  for (let i = 0; i < existing.length; i++) {
+    const idNum = Number(existing[i].id) || 0;
+    if (idNum > maxId) maxId = idNum;
+  }
 
   const inserted: CollectionItem[] = [];
   const skipped: Array<{ uid?: string; url: string; title?: string; reason: string }> = [];
+  const nextItems = existing.slice();
 
   for (const entry of rawList) {
     const rec = entry as Record<string, unknown>;
     const res = validateNewItem(rec, maxId + 1);
     if (!res.ok) return { ok: false, error: res.error };
     const normUrl = normalizeUrl(res.item.url);
-    if (seenUids.has(res.item.uid) || (normUrl && seenUrls.has(normUrl))) {
+    if (snap.byUid.has(res.item.uid) || batchUids.has(res.item.uid) || (normUrl && seenUrls.has(normUrl))) {
       skipped.push({ uid: res.item.uid, url: res.item.url, title: res.item.title, reason: "同一作品已存在，已按指纹自动去重" });
       continue;
     }
     maxId += 1;
-    seenUids.add(res.item.uid);
+    batchUids.add(res.item.uid);
     if (normUrl) seenUrls.add(normUrl);
-    existing.unshift(res.item);
+    nextItems.unshift(res.item);
     inserted.push(res.item);
   }
 
-  if (inserted.length > 0) writeItems(existing, dataFile);
-  return { ok: true, inserted, skipped, total: existing.length };
+  if (inserted.length > 0) writeItems(nextItems, dataFile);
+  return { ok: true, inserted, skipped, total: nextItems.length };
 }
 
 export function updateItemByKey(
@@ -303,11 +463,11 @@ export function updateItemByKey(
   patch: Record<string, unknown>,
   dataFile = getDataFilePath()
 ): { ok: true; item: CollectionItem } | { ok: false; status: 400 | 404; error: string } {
-  const items = readItems(dataFile);
-  const idx = findItemIndex(items, key);
+  const snap = getStoreSnapshot(dataFile);
+  const idx = findSnapshotIndex(snap, key);
   if (idx < 0) return { ok: false, status: 404, error: "未找到对应收藏条目" };
 
-  const cur = items[idx];
+  const cur: CollectionItem = { ...snap.items[idx] };
   if (patch.status !== undefined) {
     if (!isOneOf(DICTIONARY.statuses, patch.status)) {
       return { ok: false, status: 400, error: `status 必须是 ${DICTIONARY.statuses.join(" | ")}` };
@@ -350,7 +510,9 @@ export function updateItemByKey(
     cur.publishedAt = patch.publishedAt ? String(patch.publishedAt).trim() : null;
   }
   cur.updatedAt = nowISO();
-  writeItems(items, dataFile);
+  const nextItems = snap.items.slice();
+  nextItems[idx] = cur;
+  writeItems(nextItems, dataFile);
   return { ok: true, item: cur };
 }
 
@@ -358,30 +520,39 @@ export function deleteItemByKey(
   key: string | number,
   dataFile = getDataFilePath()
 ): { ok: true; deleted: number; uid: string; total: number } | { ok: false; error: string } {
-  const items = readItems(dataFile);
-  const idx = findItemIndex(items, key);
+  const snap = getStoreSnapshot(dataFile);
+  const idx = findSnapshotIndex(snap, key);
   if (idx < 0) return { ok: false, error: "未找到对应收藏条目" };
-  const [removed] = items.splice(idx, 1);
-  writeItems(items, dataFile);
-  return { ok: true, deleted: removed.id, uid: removed.uid, total: items.length };
+  const nextItems = snap.items.slice();
+  const [removed] = nextItems.splice(idx, 1);
+  writeItems(nextItems, dataFile);
+  return { ok: true, deleted: removed.id, uid: removed.uid, total: nextItems.length };
 }
 
-export function getStats(dataFile = getDataFilePath()): {
-  total: number;
-  byStatus: Record<string, number>;
-  byCategory: Record<string, number>;
-  byPlatform: Record<string, number>;
-} {
-  const items = readItems(dataFile);
-  const byStatus: Record<string, number> = Object.fromEntries(DICTIONARY.statuses.map((k) => [k, 0]));
-  const byCategory: Record<string, number> = Object.fromEntries(DICTIONARY.categories.map((k) => [k, 0]));
-  const byPlatform: Record<string, number> = Object.fromEntries(DICTIONARY.platforms.map((k) => [k, 0]));
-  for (const item of items) {
-    byStatus[item.status] = (byStatus[item.status] || 0) + 1;
-    byCategory[item.category] = (byCategory[item.category] || 0) + 1;
-    byPlatform[item.platform] = (byPlatform[item.platform] || 0) + 1;
-  }
-  return { total: items.length, byStatus, byCategory, byPlatform };
+export function getStats(dataFile = getDataFilePath()): StatsObj {
+  const s = getStoreSnapshot(dataFile).stats;
+  return {
+    total: s.total,
+    byStatus: { ...s.byStatus },
+    byCategory: { ...s.byCategory },
+    byPlatform: { ...s.byPlatform },
+  };
+}
+
+function acceptsGzip(req: Request): boolean {
+  const ae = req.headers.get("accept-encoding");
+  return ae ? ae.toLowerCase().includes("gzip") : false;
+}
+
+function jsonBytes(bytes: Uint8Array, extraHeaders?: Record<string, string>): Response {
+  return new Response(bytes, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
+  });
 }
 
 function json(data: unknown, status = 200): Response {
@@ -399,32 +570,76 @@ export async function handleRequest(req: Request, dataFile = getDataFilePath()):
   const { pathname } = url;
 
   if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
-    return new Response(Bun.file(INDEX_HTML_PATH), {
-      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    const html = getHtmlSnapshot();
+    if (req.headers.get("if-none-match") === html.etag) {
+      return new Response(null, {
+        status: 304,
+        headers: { ETag: html.etag, "Cache-Control": "no-cache" },
+      });
+    }
+    const useGzip = acceptsGzip(req);
+    return new Response(useGzip ? html.gzip : html.raw, {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-cache",
+        ETag: html.etag,
+        ...(useGzip ? { "Content-Encoding": "gzip", Vary: "Accept-Encoding" } : {}),
+      },
     });
   }
 
   if (req.method === "GET" && pathname === "/api/health") {
-    const items = readItems(dataFile);
-    return json({ ok: true, count: items.length, dataFile });
+    const snap = getStoreSnapshot(dataFile);
+    return jsonBytes(snap.healthJsonBytes);
   }
 
   if (req.method === "GET" && pathname === "/api/dictionary") {
-    return json(DICTIONARY);
+    return jsonBytes(DICTIONARY_JSON_BYTES);
   }
 
   if (req.method === "GET" && pathname === "/api/stats") {
-    return json(getStats(dataFile));
+    const snap = getStoreSnapshot(dataFile);
+    if (req.headers.get("if-none-match") === snap.etag) {
+      return new Response(null, {
+        status: 304,
+        headers: { ETag: snap.etag, "Cache-Control": "no-cache" },
+      });
+    }
+    return jsonBytes(snap.statsJsonBytes, { ETag: snap.etag, "Cache-Control": "no-cache" });
   }
 
   if (req.method === "GET" && pathname === "/api/items") {
+    const status = url.searchParams.get("status") || undefined;
+    const platform = url.searchParams.get("platform") || undefined;
+    const category = url.searchParams.get("category") || undefined;
+    const q = url.searchParams.get("q") || undefined;
     const limitParam = url.searchParams.get("limit");
+
+    if (!status && !platform && !category && !q && !limitParam) {
+      const snap = getStoreSnapshot(dataFile);
+      if (req.headers.get("if-none-match") === snap.etag) {
+        return new Response(null, {
+          status: 304,
+          headers: { ETag: snap.etag, "Cache-Control": "no-cache" },
+        });
+      }
+      const useGzip = acceptsGzip(req) && snap.itemsJsonBytes.byteLength > 1024;
+      if (useGzip && !snap.itemsGzipBytes) {
+        snap.itemsGzipBytes = Bun.gzipSync(snap.itemsJsonBytes);
+      }
+      return jsonBytes(useGzip ? snap.itemsGzipBytes! : snap.itemsJsonBytes, {
+        ETag: snap.etag,
+        "Cache-Control": "no-cache",
+        ...(useGzip ? { "Content-Encoding": "gzip", Vary: "Accept-Encoding" } : {}),
+      });
+    }
+
     const items = listFilteredItems(
       {
-        status: url.searchParams.get("status") || undefined,
-        platform: url.searchParams.get("platform") || undefined,
-        category: url.searchParams.get("category") || undefined,
-        q: url.searchParams.get("q") || undefined,
+        status,
+        platform,
+        category,
+        q,
         limit: limitParam ? Number(limitParam) : undefined,
       },
       dataFile
