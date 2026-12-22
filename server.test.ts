@@ -25,7 +25,7 @@ describe("Collection local REST CRUD & dictionary", () => {
 
     const dict = await api("/api/dictionary");
     expect(dict.status).toBe(200);
-    expect(dict.body.categories).toEqual(["tech", "cognition", "life", "business"]);
+    expect(dict.body.categories).toEqual(["tech", "business", "cognition", "creation", "humanities", "life", "other"]);
     expect(dict.body.statuses).toEqual(["unread", "processing", "done", "skipped"]);
   });
 
@@ -98,11 +98,26 @@ describe("Collection local REST CRUD & dictionary", () => {
     expect(fetchedByUid.body.item.note).toBe("阿耀自己的消化笔记：先跑通再迭代。");
     expect(fetchedByUid.body.item.status).toBe("done");
 
-    // Stats endpoint check
+    // Stats endpoint check (including all 7 dictionary categories)
     const stats = await api("/api/stats");
     expect(stats.status).toBe(200);
     expect(stats.body.total).toBe(1);
     expect(stats.body.byStatus.done).toBe(1);
+    expect(stats.body.byCategory.cognition).toBe(1);
+    expect(stats.body.byCategory.creation).toBe(0);
+    expect(stats.body.byCategory.humanities).toBe(0);
+    expect(stats.body.byCategory.other).toBe(0);
+
+    // Exercise newly added 6+1 category keys via PATCH
+    for (const cat of ["creation", "humanities", "other"]) {
+      const catRes = await api(`/api/items/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category: cat }),
+      });
+      expect(catRes.status).toBe(200);
+      expect(catRes.body.item.category).toBe(cat);
+    }
 
     // Delete item
     const del = await api(`/api/items/${id}`, { method: "DELETE" });

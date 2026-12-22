@@ -46,9 +46,12 @@
       --status-skip-ink: #6B7280;
       --status-skip-border: rgba(255, 255, 255, 0.08);
       --bar-1: #FFFFFF;
-      --bar-2: #A1A1AA;
-      --bar-3: #52525B;
-      --bar-4: #27272A;
+      --bar-2: #D4D4D8;
+      --bar-3: #A1A1AA;
+      --bar-4: #71717A;
+      --bar-5: #52525B;
+      --bar-6: #3F3F46;
+      --bar-7: #27272A;
       --sub-1: #F4F5F7;
       --sub-2: #C2C7D0;
       --sub-3: #9298A5;
@@ -59,6 +62,10 @@
       --shadow-base: rgba(0, 0, 0, 0.65);
       --backdrop: rgba(0, 0, 0, 0.72);
       --capsule-bg: rgba(19, 21, 26, 0.72);
+      --tip-bg: rgba(24, 27, 34, 0.96);
+      --tip-ink: #F3F4F6;
+      --tip-border: rgba(255, 255, 255, 0.14);
+      --tip-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.65);
       --radius-lg: 16px;
       --radius-md: 11px;
       --radius-sm: 7px;
@@ -102,9 +109,12 @@
       --status-skip-ink: #71717A;
       --status-skip-border: rgba(10, 11, 14, 0.09);
       --bar-1: #0A0B0E;
-      --bar-2: #52525B;
-      --bar-3: #A1A1AA;
-      --bar-4: #D4D4D8;
+      --bar-2: #27272A;
+      --bar-3: #52525B;
+      --bar-4: #71717A;
+      --bar-5: #A1A1AA;
+      --bar-6: #C4C4CC;
+      --bar-7: #E4E4E7;
       --sub-1: #111216;
       --sub-2: #3A3F4A;
       --sub-3: #646A76;
@@ -115,6 +125,10 @@
       --shadow-base: rgba(10, 11, 14, 0.16);
       --backdrop: rgba(10, 11, 14, 0.48);
       --capsule-bg: rgba(255, 255, 255, 0.76);
+      --tip-bg: #111216;
+      --tip-ink: #FFFFFF;
+      --tip-border: rgba(255, 255, 255, 0.08);
+      --tip-shadow: 0 8px 20px -6px rgba(10, 11, 14, 0.28);
     }
 
     *, *::before, *::after {
@@ -242,9 +256,10 @@
     }
 
     .underline-nav {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       min-width: 0;
       overflow-x: auto;
       scrollbar-width: none;
@@ -273,27 +288,31 @@
       transition: color 0.16s ease;
     }
 
+    .underline-nav .pill.pill-icon {
+      min-width: 36px;
+      padding: 0 10px;
+      justify-content: center;
+    }
+
     .underline-nav .pill svg {
       width: 13px;
       height: 13px;
       flex-shrink: 0;
     }
 
-    .underline-nav .pill::after {
-      content: "";
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 0;
-      height: 1.5px;
-      background: var(--ink);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    .underline-nav .pill.pill-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .underline-nav .pill.pill-icon[data-platform="youtube"] svg {
+      width: 17px;
+      height: 17px;
     }
 
     .underline-nav .pill:hover:not(:disabled):not(.active) {
-      color: var(--ink-secondary);
+      background: transparent;
+      color: var(--ink);
     }
 
     .underline-nav .pill.active {
@@ -302,8 +321,32 @@
       font-weight: 600;
     }
 
-    .underline-nav .pill.active::after {
-      transform: scaleX(1);
+    .underline-nav-indicator {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 20px;
+      height: 2px;
+      border-radius: 999px 999px 0 0;
+      background: var(--ink);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform;
+      transition: transform 0.34s cubic-bezier(0.22, 1.08, 0.32, 1), opacity 0.16s ease;
+    }
+
+    .underline-nav-indicator.is-ready {
+      opacity: 1;
+    }
+
+    .underline-nav-indicator.is-instant {
+      transition: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .underline-nav-indicator {
+        transition: none !important;
+      }
     }
 
     .underline-nav .pill:disabled {
@@ -621,6 +664,7 @@
     }
 
     .cat-capsule {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 2px;
@@ -628,10 +672,60 @@
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--border);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
       flex-wrap: wrap;
     }
 
+    .cat-cap-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background: color-mix(in srgb, var(--surface-elevated) 72%, rgba(255, 255, 255, 0.14));
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 2px 10px -2px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+      will-change: transform, width;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1.12, 0.32, 1),
+        width 0.34s cubic-bezier(0.22, 1.08, 0.32, 1),
+        height 0.26s ease,
+        opacity 0.18s ease;
+    }
+
+    .cat-cap-thumb.is-ready {
+      opacity: 1;
+    }
+
+    .cat-cap-thumb.is-instant {
+      transition: none !important;
+    }
+
+    html[data-theme="light"] .cat-cap-thumb {
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        0 2px 8px -2px rgba(10, 11, 14, 0.13),
+        0 0 0 1px rgba(10, 11, 14, 0.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cat-cap-thumb {
+        transition: none !important;
+      }
+    }
+
     .cat-cap-tab {
+      position: relative;
+      z-index: 1;
       border: 0;
       background: transparent;
       color: var(--ink-muted);
@@ -643,7 +737,7 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+      transition: color 0.2s ease;
     }
 
     .cat-cap-tab:hover:not(.active) {
@@ -651,16 +745,13 @@
     }
 
     .cat-cap-tab.active {
-      background: var(--surface);
+      background: transparent;
       color: var(--ink);
       font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--border-strong);
     }
 
     html[data-theme="light"] .cat-cap-tab.active {
-      background: #FFFFFF;
       color: #111216;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(17, 18, 22, 0.12);
     }
 
     .opt2-actions {
@@ -1079,7 +1170,7 @@
 
       position: relative;
       height: 100%;
-      min-height: 244px;
+      min-height: 212px;
       border-radius: var(--radius-lg);
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -1173,10 +1264,10 @@
     .corner-mark,
     .corner-mark-sheen {
       position: absolute;
-      right: -26px;
-      bottom: -30px;
-      width: 148px;
-      height: 148px;
+      right: -22px;
+      bottom: -28px;
+      width: 124px;
+      height: 124px;
       pointer-events: none;
       transform-origin: center center;
       transform: rotate(-14deg) translate3d(var(--pbg-x), var(--pbg-y), 0);
@@ -1688,72 +1779,34 @@
       white-space: nowrap;
     }
 
-    /* Bottom Action Bar */
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 12px;
-      padding-right: 96px;
-    }
-
-    .status-pill {
+    /* Icon-only status indicator button (top-left) */
+    .status-dot-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 0;
-      border-radius: 0;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 500;
-      cursor: pointer;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin: -4px -2px -4px -7px;
+      padding: 0;
       border: 0;
+      border-radius: 999px;
       background: transparent;
       color: var(--ink-secondary);
-      white-space: nowrap;
-      transition: color 0.14s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
 
-    .status-pill:hover {
+    .status-dot-btn:hover {
+      background: var(--pill-bg);
       color: var(--ink);
     }
 
     .status-dot-svg {
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
-    }
-
-    .card-footer-sep {
-      width: 1px;
-      height: 11px;
-      background: var(--border-strong);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .card-action-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 2px;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.14s ease;
-    }
-
-    .card-action-link:hover {
-      color: var(--ink);
+      display: block;
     }
 
     /* Empty State */
@@ -2331,8 +2384,9 @@
 
     .note-textarea {
       width: 100%;
-      min-height: 116px;
-      resize: vertical;
+      min-height: 108px;
+      resize: none;
+      overflow-y: hidden;
       padding: 11px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
@@ -2451,6 +2505,35 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Unified custom monochrome micro-tooltip */
+    .ui-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--tip-bg);
+      color: var(--tip-ink);
+      border: 1px solid var(--tip-border);
+      box-shadow: var(--tip-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 240;
+      opacity: 0;
+      transform: translate3d(-50%, 0, 0) scale(0.96);
+      transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ui-tooltip.is-visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .app-shell,
       .kcard,
@@ -2542,24 +2625,22 @@
         <span class="header-divider" aria-hidden="true"></span>
         <nav class="underline-nav" id="platformPills" role="group" aria-label="来源平台筛选">
           <button type="button" class="pill active" data-platform="全部">全部</button>
-          <button type="button" class="pill" data-platform="douyin">
+          <button type="button" class="pill pill-icon" data-platform="douyin" data-tip="抖音" data-tip-pos="bottom" aria-label="筛选抖音">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path>
             </svg>
-            <span>抖音</span>
           </button>
-          <button type="button" class="pill" data-platform="x" title="X">
+          <button type="button" class="pill pill-icon" data-platform="x" data-tip="X" data-tip-pos="bottom" aria-label="筛选 X">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
             </svg>
-            <span>X</span>
           </button>
-          <button type="button" class="pill" data-platform="youtube" title="YouTube">
+          <button type="button" class="pill pill-icon" data-platform="youtube" data-tip="YouTube" data-tip-pos="bottom" aria-label="筛选 YouTube">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
             </svg>
-            <span>YouTube</span>
           </button>
+          <span class="underline-nav-indicator" id="platformIndicator" aria-hidden="true"></span>
         </nav>
       </div>
 
@@ -2621,7 +2702,7 @@
           <span class="dist-title">主题分布</span>
           <span class="dist-note" id="distNote">共 16 条</span>
         </div>
-        <svg class="dist-bar-svg" id="distBarSvg" viewBox="0 0 400 12" preserveAspectRatio="none" role="img" aria-label="四个一级分类占比条形图"></svg>
+        <svg class="dist-bar-svg" id="distBarSvg" viewBox="0 0 400 12" preserveAspectRatio="none" role="img" aria-label="一级分类占比条形图"></svg>
         <div class="dist-legend" id="distLegend"></div>
       </div>
     </section>
@@ -2769,6 +2850,7 @@
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="ui-tooltip" id="uiTooltip" role="tooltip" aria-hidden="true"></div>
 
   <script>
     (function () {
@@ -2894,16 +2976,22 @@
       const CATEGORY_LABELS = {
         "全部": "全部",
         tech: "科技",
+        business: "商业",
         cognition: "认知",
+        creation: "创作",
+        humanities: "人文",
         life: "生活",
-        business: "商业"
+        other: "其他"
       };
       const CATEGORIES = [
         { name: "全部", label: "全部", colorVar: "" },
         { name: "tech", label: "科技", colorVar: "var(--bar-1)" },
-        { name: "cognition", label: "认知", colorVar: "var(--bar-2)" },
-        { name: "life", label: "生活", colorVar: "var(--bar-3)" },
-        { name: "business", label: "商业", colorVar: "var(--bar-4)" }
+        { name: "business", label: "商业", colorVar: "var(--bar-2)" },
+        { name: "cognition", label: "认知", colorVar: "var(--bar-3)" },
+        { name: "creation", label: "创作", colorVar: "var(--bar-4)" },
+        { name: "humanities", label: "人文", colorVar: "var(--bar-5)" },
+        { name: "life", label: "生活", colorVar: "var(--bar-6)" },
+        { name: "other", label: "其他", colorVar: "var(--bar-7)" }
       ];
 
       const prefersReducedMotion =
@@ -2992,7 +3080,8 @@
         noteSavedHint: document.getElementById("noteSavedHint"),
         copyMdBtn: document.getElementById("copyMdBtn"),
         drawerExternalLink: document.getElementById("drawerExternalLink"),
-        toast: document.getElementById("toast")
+        toast: document.getElementById("toast"),
+        uiTooltip: document.getElementById("uiTooltip")
       };
 
       let toastTimer = null;
@@ -3397,9 +3486,12 @@
 
       const DIST_CATEGORIES = [
         { key: "tech", label: "科技", colorVar: "var(--bar-1)" },
-        { key: "life", label: "生活", colorVar: "var(--bar-2)" },
+        { key: "business", label: "商业", colorVar: "var(--bar-2)" },
         { key: "cognition", label: "认知", colorVar: "var(--bar-3)" },
-        { key: "business", label: "商业", colorVar: "var(--bar-4)" }
+        { key: "creation", label: "创作", colorVar: "var(--bar-4)" },
+        { key: "humanities", label: "人文", colorVar: "var(--bar-5)" },
+        { key: "life", label: "生活", colorVar: "var(--bar-6)" },
+        { key: "other", label: "其他", colorVar: "var(--bar-7)" }
       ];
 
       function renderDistributionChart() {
@@ -3429,14 +3521,16 @@
             x += segW;
           }
 
-          legendHtml +=
-            '<button type="button" class="legend-item' + (isSelected ? " active" : "") + '" data-dist-cat="' + cat.key + '" title="' + escapeHtml(cat.label + "：" + count + " 条 (" + pct + "%)") + '">' +
-            '<span class="legend-left">' +
-            '<span class="legend-swatch" style="background:' + cat.colorVar + '"></span>' +
-            "<span>" + escapeHtml(cat.label) + "</span>" +
-            "</span>" +
-            '<span class="legend-count">' + count + " · " + pct + "%</span>" +
-            "</button>";
+          if (count > 0 || isSelected || total === 0) {
+            legendHtml +=
+              '<button type="button" class="legend-item' + (isSelected ? " active" : "") + '" data-dist-cat="' + cat.key + '" title="' + escapeHtml(cat.label + "：" + count + " 条 (" + pct + "%)") + '">' +
+              '<span class="legend-left">' +
+              '<span class="legend-swatch" style="background:' + cat.colorVar + '"></span>' +
+              "<span>" + escapeHtml(cat.label) + "</span>" +
+              "</span>" +
+              '<span class="legend-count">' + count + " · " + pct + "%</span>" +
+              "</button>";
+          }
         });
 
         el.distBarSvg.innerHTML = rects;
@@ -3538,24 +3632,49 @@
         });
       }
 
+      function syncCategoryCapsuleThumb(instant) {
+        if (!el.categoryCapsule) return;
+        const thumb = el.categoryCapsule.querySelector(".cat-cap-thumb");
+        const activeBtn = el.categoryCapsule.querySelector(".cat-cap-tab.active");
+        if (!thumb || !activeBtn) return;
+        if (instant) thumb.classList.add("is-instant");
+        thumb.style.transform = "translate3d(" + activeBtn.offsetLeft + "px, " + activeBtn.offsetTop + "px, 0)";
+        thumb.style.width = activeBtn.offsetWidth + "px";
+        thumb.style.height = activeBtn.offsetHeight + "px";
+        thumb.classList.add("is-ready");
+        if (instant) {
+          requestAnimationFrame(() => {
+            thumb.classList.remove("is-instant");
+          });
+        }
+      }
+
       function renderCategoryCapsule() {
-        el.categoryCapsule.innerHTML = CATEGORIES.map((cat) => {
-          const active = state.category === cat.name;
-          return (
-            '<button type="button" class="cat-cap-tab' + (active ? " active" : "") + '" ' +
-            'role="tab" aria-selected="' + (active ? "true" : "false") + '" ' +
-            'data-cat="' + escapeHtml(cat.name) + '">' +
-            escapeHtml(cat.label) +
-            "</button>"
-          );
-        }).join("");
+        const isFirstBuild = !el.categoryCapsule.dataset.built;
+        if (isFirstBuild) {
+          el.categoryCapsule.innerHTML =
+            '<span class="cat-cap-thumb" aria-hidden="true"></span>' +
+            CATEGORIES.map((cat) => (
+              '<button type="button" class="cat-cap-tab" role="tab" aria-selected="false" data-cat="' +
+              escapeHtml(cat.name) + '">' + escapeHtml(cat.label) + "</button>"
+            )).join("");
+          el.categoryCapsule.querySelectorAll("[data-cat]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.category = btn.getAttribute("data-cat");
+              render();
+            });
+          });
+          el.categoryCapsule.dataset.built = "1";
+          window.addEventListener("resize", () => syncCategoryCapsuleThumb(true));
+        }
 
         el.categoryCapsule.querySelectorAll("[data-cat]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.category = btn.getAttribute("data-cat");
-            render();
-          });
+          const active = state.category === btn.getAttribute("data-cat");
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
         });
+
+        syncCategoryCapsuleThumb(isFirstBuild);
       }
 
       function renderDropdownMenus() {
@@ -3669,7 +3788,9 @@
             '<div class="kcard-layer-fg">' +
             '<div class="card-top">' +
             '<div class="badge-group">' +
-            '<span class="badge badge-platform">' + (PLATFORM_BADGE_SVGS[item.platform] || DOUYIN_SVG) + "<span>" + escapeHtml(PLATFORM_LABELS[item.platform] || item.platform) + "</span></span>" +
+            '<button type="button" class="status-dot-btn" data-cycle-id="' + item.id + '" data-status="' + escapeHtml(meta.status) + '" data-tip="' + escapeHtml(STATUS_LABELS[meta.status] || meta.status) + '" data-tip-pos="top" aria-label="切换状态，当前：' + escapeHtml(STATUS_LABELS[meta.status] || meta.status) + '">' +
+            (STATUS_DOT_SVGS[meta.status] || STATUS_DOT_SVGS.unread) +
+            "</button>" +
             '<span class="badge">' + escapeHtml(CATEGORY_LABELS[item.category] || item.category) + "</span>" +
             timelyHtml +
             "</div>" +
@@ -3688,14 +3809,6 @@
                 '<span class="likes" title="点赞数">' + escapeHtml(item.likesDisplay) + " 赞</span>"
               : "") +
             "</div>" +
-            "</div>" +
-            '<div class="kcard-layer-fg card-footer">' +
-            '<button type="button" class="status-pill" data-cycle-id="' + item.id + '" data-status="' + escapeHtml(meta.status) + '" title="点击切换状态">' +
-            (STATUS_DOT_SVGS[meta.status] || STATUS_DOT_SVGS.unread) +
-            "<span>" + escapeHtml(SHORT_STATUS_LABELS[meta.status]) + "</span>" +
-            "</button>" +
-            '<span class="card-footer-sep" aria-hidden="true"></span>' +
-            '<a class="card-action-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + (item.type === "图文" ? "原图文 ↗" : "原视频 ↗") + "</a>" +
             "</div>" +
             "</article>" +
             "</div>"
@@ -3745,6 +3858,12 @@
             }
           });
         });
+      }
+
+      function autoResizeNoteInput() {
+        if (!el.drawerNoteInput) return;
+        el.drawerNoteInput.style.height = "auto";
+        el.drawerNoteInput.style.height = Math.max(108, el.drawerNoteInput.scrollHeight) + "px";
       }
 
       function renderSpotlightContent(id) {
@@ -3837,6 +3956,7 @@
 
         if (document.activeElement !== el.drawerNoteInput) {
           el.drawerNoteInput.value = meta.note;
+          autoResizeNoteInput();
         }
       }
 
@@ -3905,6 +4025,7 @@
             renderSpotlightContent(id);
             if (el.drawerBody) el.drawerBody.scrollTop = 0;
             el.drawerNoteInput.value = getMeta(id).note;
+            autoResizeNoteInput();
             el.drawerBody.classList.remove(outCls);
             if (enterCls) {
               el.drawerBody.classList.add(enterCls);
@@ -3924,6 +4045,7 @@
         el.spotlightBackdrop.classList.add("open");
         el.spotlightBackdrop.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
+        requestAnimationFrame(autoResizeNoteInput);
       }
 
       function closeSpotlight() {
@@ -3990,12 +4112,93 @@
         }
       }
 
+      let platformIndicatorReady = false;
+
+      function syncPlatformIndicator(instant) {
+        if (!el.platformPills) return;
+        const bar = el.platformPills.querySelector(".underline-nav-indicator");
+        const activeBtn = el.platformPills.querySelector("[data-platform].active");
+        if (!bar || !activeBtn) return;
+        const barW = 20;
+        const x = activeBtn.offsetLeft + (activeBtn.offsetWidth - barW) / 2;
+        if (instant) bar.classList.add("is-instant");
+        bar.style.transform = "translate3d(" + x.toFixed(1) + "px, 0, 0)";
+        bar.classList.add("is-ready");
+        if (instant) {
+          requestAnimationFrame(() => bar.classList.remove("is-instant"));
+        }
+      }
+
+      function bindUiTooltips() {
+        const tip = el.uiTooltip;
+        if (!tip) return;
+        let activeTarget = null;
+        let tipTimer = null;
+
+        function hideTip() {
+          clearTimeout(tipTimer);
+          tipTimer = null;
+          activeTarget = null;
+          tip.classList.remove("is-visible");
+          tip.setAttribute("aria-hidden", "true");
+        }
+
+        function showTip(target) {
+          const text = target.getAttribute("data-tip");
+          if (!text) return;
+          tip.textContent = text;
+          tip.setAttribute("aria-hidden", "false");
+          const rect = target.getBoundingClientRect();
+          const tipRect = tip.getBoundingClientRect();
+          const halfW = tipRect.width / 2;
+          const rawLeft = rect.left + rect.width / 2;
+          const left = Math.max(halfW + 10, Math.min(window.innerWidth - halfW - 10, rawLeft));
+          const pos = target.getAttribute("data-tip-pos") || "top";
+          const top = pos === "bottom" ? rect.bottom + 8 : Math.max(8, rect.top - tipRect.height - 7);
+          tip.style.left = left.toFixed(1) + "px";
+          tip.style.top = top.toFixed(1) + "px";
+          tip.classList.add("is-visible");
+        }
+
+        document.addEventListener("pointerover", (e) => {
+          const target = e.target.closest("[data-tip]");
+          if (!target || target === activeTarget) return;
+          clearTimeout(tipTimer);
+          activeTarget = target;
+          tipTimer = setTimeout(() => {
+            if (activeTarget === target && target.isConnected) showTip(target);
+          }, 85);
+        });
+
+        document.addEventListener("pointerout", (e) => {
+          if (!activeTarget) return;
+          const related = e.relatedTarget;
+          if (related && activeTarget.contains(related)) return;
+          hideTip();
+        });
+
+        document.addEventListener("focusin", (e) => {
+          const target = e.target.closest("[data-tip]");
+          if (!target) return;
+          clearTimeout(tipTimer);
+          activeTarget = target;
+          showTip(target);
+        });
+
+        document.addEventListener("focusout", hideTip);
+        document.addEventListener("pointerdown", hideTip, true);
+        window.addEventListener("scroll", hideTip, true);
+        window.addEventListener("resize", hideTip);
+      }
+
       function render() {
         el.platformPills.querySelectorAll("[data-platform]").forEach((btn) => {
           if (!btn.disabled) {
             btn.classList.toggle("active", btn.getAttribute("data-platform") === state.platform);
           }
         });
+        syncPlatformIndicator(!platformIndicatorReady);
+        platformIndicatorReady = true;
         el.searchClear.classList.toggle("visible", state.search.length > 0);
         updateKPIs();
         renderDistributionChart();
@@ -4005,6 +4208,8 @@
       }
 
       function bindEvents() {
+        bindUiTooltips();
+        window.addEventListener("resize", () => syncPlatformIndicator(true));
         attachParallaxTilt(el.heroCard, 10.0, 18, 8.0, 1.024);
 
         el.themeToggle.addEventListener("click", () => {
@@ -4086,6 +4291,7 @@
         });
 
         el.drawerNoteInput.addEventListener("input", (e) => {
+          autoResizeNoteInput();
           if (state.activeItemId == null) return;
           updateMeta(state.activeItemId, { note: e.target.value }, { debounceMs: 280 });
           flashHint(el.noteSavedHint, "note");

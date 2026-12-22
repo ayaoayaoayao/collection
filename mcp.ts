@@ -19,7 +19,7 @@ const ITEM_INPUT_SCHEMA = {
     likes: { type: "number", description: "点赞数（可选，0 或未知会自动隐藏）" },
     likesDisplay: { type: "string", description: "展示用点赞文本（不填会自动格式化）" },
     type: { type: "string", enum: [...DICTIONARY.types], description: "形式：视频 | 图文" },
-    category: { type: "string", enum: [...DICTIONARY.categories], description: "分类：tech | cognition | life | business" },
+    category: { type: "string", enum: [...DICTIONARY.categories], description: "分类：tech | business | cognition | creation | humanities | life | other" },
     status: { type: "string", enum: [...DICTIONARY.statuses], description: "状态：unread | processing | done | skipped" },
     tags: { type: "array", items: { type: "string" }, description: "标签数组" },
     timely: { type: "boolean", description: "是否含时效性" },

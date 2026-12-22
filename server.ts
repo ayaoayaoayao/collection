@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 
 export const DICTIONARY = {
   platforms: ["douyin", "x", "youtube"] as const,
-  categories: ["tech", "cognition", "life", "business"] as const,
+  categories: ["tech", "business", "cognition", "creation", "humanities", "life", "other"] as const,
   statuses: ["unread", "processing", "done", "skipped"] as const,
   types: ["视频", "图文"] as const,
 };
