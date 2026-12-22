@@ -1806,57 +1806,6 @@
       cursor: pointer;
     }
 
-    /* Footer */
-    .footer {
-      margin-top: 34px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-
-    .footer-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer strong {
-      color: var(--ink-secondary);
-      font-weight: 500;
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .footer-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.14s ease, color 0.14s ease;
-    }
-
-    .footer-btn:hover {
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
     /* Option 1: Linear / Raindrop Right Slide-Over Drawer */
     .kcard.is-selected {
       border-color: var(--ink) !important;
@@ -2399,54 +2348,9 @@
       border-color: var(--ink);
     }
 
-    .drawer-summary-details {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      overflow: hidden;
-    }
-
-    .drawer-summary-toggle {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      cursor: pointer;
-      user-select: none;
-      font-size: 12px;
-      font-weight: 550;
-      color: var(--ink-secondary);
-      transition: color 0.14s ease;
-    }
-
-    .drawer-summary-toggle::-webkit-details-marker {
-      display: none;
-    }
-
-    .drawer-summary-toggle:hover {
-      color: var(--ink);
-    }
-
-    .drawer-summary-chevron {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-      transition: transform 0.16s ease;
-    }
-
-    .drawer-summary-details[open] .drawer-summary-chevron {
-      transform: rotate(180deg);
-    }
-
     .drawer-summary-body {
-      max-height: 190px;
-      overflow-y: auto;
-      padding: 0 12px 11px;
-      font-size: 12.5px;
-      line-height: 1.6;
+      font-size: 13px;
+      line-height: 1.68;
       color: var(--ink-secondary);
       white-space: pre-wrap;
     }
@@ -2469,77 +2373,6 @@
 
     [hidden] {
       display: none !important;
-    }
-
-    .tag-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .tag-input {
-      flex: 1;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .tag-input:focus {
-      border-color: var(--ink);
-    }
-
-    .tag-add-btn {
-      padding: 0 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .tag-add-btn:hover {
-      color: var(--ink);
-      border-color: var(--ink);
-      background: var(--bg-soft);
-    }
-
-    .drawer-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .drawer-tag-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px 4px 10px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .drawer-tag-remove {
-      border: 0;
-      background: transparent;
-      color: inherit;
-      opacity: 0.65;
-      cursor: pointer;
-      padding: 0 2px;
-      font-size: 13px;
-      line-height: 1;
     }
 
     .drawer-footer {
@@ -2592,69 +2425,6 @@
       color: var(--ink);
       border-color: var(--ink);
       background: var(--bg-soft);
-    }
-
-    /* Confirm Modal */
-    .confirm-backdrop {
-      position: fixed;
-      inset: 0;
-      background: var(--backdrop);
-      z-index: 160;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .confirm-backdrop.open {
-      display: flex;
-    }
-
-    .confirm-dialog {
-      width: min(390px, 100%);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: 0 28px 70px -20px var(--shadow-base);
-    }
-
-    .confirm-title {
-      margin: 0 0 8px;
-      font-size: 16px;
-      font-weight: 650;
-      color: var(--ink);
-    }
-
-    .confirm-desc {
-      margin: 0 0 20px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    .confirm-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 9px;
-    }
-
-    .confirm-btn {
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .confirm-btn.danger {
-      background: var(--pill-active-bg);
-      border-color: var(--pill-active-bg);
-      color: var(--pill-active-ink);
     }
 
     /* Toast */
@@ -2899,18 +2669,6 @@
       <p class="empty-desc" id="emptyDesc">尝试换一个关键词，或清空当前的分类、内容类型与状态筛选。</p>
       <button type="button" class="reset-btn" id="resetFiltersBtn">重置全部筛选</button>
     </div>
-
-    <footer class="footer">
-      <div class="footer-top">
-        <div id="footerNotice">
-          <strong>演示数据说明：</strong>当前展示 16 条虚构示例数据（覆盖抖音、X、YouTube 与四大分类）；所有状态、标签与笔记仅保存在浏览器本地（localStorage），无任何外部上报或依赖。</div>
-        <div class="footer-actions">
-          <button type="button" class="footer-btn" id="exportMdBtn">导出筛选 Markdown</button>
-          <button type="button" class="footer-btn" id="exportJsonBtn">导出筛选 JSON</button>
-          <button type="button" class="footer-btn" id="resetLocalBtn">重置本地标记</button>
-        </div>
-      </div>
-    </footer>
   </div>
 
   </div>
@@ -2978,26 +2736,12 @@
             <div class="status-picker" id="drawerStatusPicker"></div>
           </div>
 
-          <div class="drawer-section">
+          <div class="drawer-section" id="drawerSummarySection" hidden>
             <div class="drawer-section-head">
-              <span class="drawer-section-label">标签</span>
+              <span class="drawer-section-label">摘要</span>
             </div>
-            <div class="tag-input-row">
-              <input type="text" id="drawerTagInput" class="tag-input" placeholder="输入标签，回车添加" maxlength="24" />
-              <button type="button" id="drawerTagAddBtn" class="tag-add-btn">添加</button>
-            </div>
-            <div class="drawer-tags" id="drawerTags"></div>
-          </div>
-
-          <details class="drawer-summary-details" id="drawerSummaryDetails" hidden>
-            <summary class="drawer-summary-toggle">
-              <span>摘要</span>
-              <svg class="drawer-summary-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2.5 4.5L6 8L9.5 4.5"></path>
-              </svg>
-            </summary>
             <div class="drawer-summary-body" id="drawerSummaryText"></div>
-          </details>
+          </div>
 
           <div class="drawer-section">
             <div class="drawer-section-head">
@@ -3019,18 +2763,6 @@
             原链接 ↗
           </a>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- In-page Confirmation Modal -->
-  <div class="confirm-backdrop" id="confirmBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-    <div class="confirm-dialog">
-      <h3 class="confirm-title" id="confirmTitle">重置本地策展标记？</h3>
-      <p class="confirm-desc">这会清空你在本页保存的所有策展状态、自定义标签与个人笔记，并恢复默认状态（全部待审）。24 条原始收藏数据不会受到影响。</p>
-      <div class="confirm-actions">
-        <button type="button" class="confirm-btn" id="confirmCancelBtn">取消</button>
-        <button type="button" class="confirm-btn danger" id="confirmOkBtn">确认重置</button>
       </div>
     </div>
   </div>
@@ -3230,11 +2962,7 @@
         emptyState: document.getElementById("emptyState"),
         emptyTitle: document.getElementById("emptyTitle"),
         emptyDesc: document.getElementById("emptyDesc"),
-        footerNotice: document.getElementById("footerNotice"),
         resetFiltersBtn: document.getElementById("resetFiltersBtn"),
-        exportMdBtn: document.getElementById("exportMdBtn"),
-        exportJsonBtn: document.getElementById("exportJsonBtn"),
-        resetLocalBtn: document.getElementById("resetLocalBtn"),
         spotlightBackdrop: document.getElementById("spotlightBackdrop"),
         heroCard: document.getElementById("heroCard"),
         heroCornerMark: document.getElementById("heroCornerMark"),
@@ -3258,18 +2986,12 @@
         drawerIndex: document.getElementById("drawerIndex"),
         drawerStatusPicker: document.getElementById("drawerStatusPicker"),
         statusSavedHint: document.getElementById("statusSavedHint"),
-        drawerTagInput: document.getElementById("drawerTagInput"),
-        drawerTagAddBtn: document.getElementById("drawerTagAddBtn"),
-        drawerTags: document.getElementById("drawerTags"),
-        drawerSummaryDetails: document.getElementById("drawerSummaryDetails"),
+        drawerSummarySection: document.getElementById("drawerSummarySection"),
         drawerSummaryText: document.getElementById("drawerSummaryText"),
         drawerNoteInput: document.getElementById("drawerNoteInput"),
         noteSavedHint: document.getElementById("noteSavedHint"),
         copyMdBtn: document.getElementById("copyMdBtn"),
         drawerExternalLink: document.getElementById("drawerExternalLink"),
-        confirmBackdrop: document.getElementById("confirmBackdrop"),
-        confirmCancelBtn: document.getElementById("confirmCancelBtn"),
-        confirmOkBtn: document.getElementById("confirmOkBtn"),
         toast: document.getElementById("toast")
       };
 
@@ -3473,11 +3195,6 @@
           if (!data || !Array.isArray(data.items)) return false;
           isLocalMode = true;
           hydrateLocalItems(data.items);
-          if (el.footerNotice) {
-            el.footerNotice.innerHTML =
-              "<strong>本地清单模式：</strong>所有收藏、状态、标签与个人消化笔记均实时保存在电脑本地清单文件中（不会上传或混入公开仓库）。";
-          }
-          if (el.resetLocalBtn) el.resetLocalBtn.style.display = "none";
           render();
           if (state.activeItemId != null) {
             if (ITEMS.some((i) => i.id === state.activeItemId)) {
@@ -4107,37 +3824,13 @@
           });
         });
 
-        el.drawerTags.innerHTML = meta.tags.map((tag, idx) =>
-          '<span class="drawer-tag-chip">#' + escapeHtml(tag) +
-          '<button type="button" class="drawer-tag-remove" data-remove-tag="' + idx + '" aria-label="删除标签 ' + escapeHtml(tag) + '">×</button></span>'
-        ).join("");
-
-        el.drawerTags.querySelectorAll("[data-remove-tag]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-remove-tag"));
-            const current = getMeta(id).tags.slice();
-            current.splice(idx, 1);
-            updateMeta(id, { tags: current });
-            render();
-            renderSpotlightContent(id);
-          });
-        });
-
-        if (el.drawerSummaryDetails && el.drawerSummaryText) {
+        if (el.drawerSummarySection && el.drawerSummaryText) {
           const sum = typeof item.summary === "string" ? item.summary.trim() : "";
-          const key = String(item.id);
           if (sum) {
-            const sameItem = el.drawerSummaryDetails.dataset.itemId === key;
-            el.drawerSummaryDetails.hidden = false;
-            if (!sameItem) {
-              el.drawerSummaryDetails.open = false;
-              el.drawerSummaryDetails.dataset.itemId = key;
-            }
+            el.drawerSummarySection.hidden = false;
             el.drawerSummaryText.innerHTML = renderSummaryWithTimestamps(sum, item);
           } else {
-            el.drawerSummaryDetails.hidden = true;
-            el.drawerSummaryDetails.open = false;
-            delete el.drawerSummaryDetails.dataset.itemId;
+            el.drawerSummarySection.hidden = true;
             el.drawerSummaryText.innerHTML = "";
           }
         }
@@ -4210,8 +3903,8 @@
           el.drawerBody.classList.add(outCls);
           state.flipTimer = setTimeout(() => {
             renderSpotlightContent(id);
+            if (el.drawerBody) el.drawerBody.scrollTop = 0;
             el.drawerNoteInput.value = getMeta(id).note;
-            el.drawerTagInput.value = "";
             el.drawerBody.classList.remove(outCls);
             if (enterCls) {
               el.drawerBody.classList.add(enterCls);
@@ -4226,8 +3919,8 @@
         }
 
         renderSpotlightContent(id);
+        if (el.drawerBody) el.drawerBody.scrollTop = 0;
         el.drawerNoteInput.value = getMeta(id).note;
-        el.drawerTagInput.value = "";
         el.spotlightBackdrop.classList.add("open");
         el.spotlightBackdrop.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
@@ -4241,9 +3934,6 @@
         el.spotlightBackdrop.classList.remove("open");
         el.spotlightBackdrop.setAttribute("aria-hidden", "true");
         document.body.classList.remove("modal-open");
-        if (el.drawerSummaryDetails) {
-          delete el.drawerSummaryDetails.dataset.itemId;
-        }
         state.activeItemId = null;
         state.originCardEl = null;
         syncSelectedCardClass();
@@ -4253,24 +3943,8 @@
         }, 220);
       }
 
-      function addTagFromInput() {
-        if (state.activeItemId == null) return;
-        const raw = el.drawerTagInput.value.trim().replace(/^#+/, "");
-        if (!raw) return;
-        const current = getMeta(state.activeItemId).tags.slice();
-        if (!current.includes(raw)) {
-          current.push(raw);
-          updateMeta(state.activeItemId, { tags: current });
-          render();
-          renderSpotlightContent(state.activeItemId);
-        }
-        el.drawerTagInput.value = "";
-        el.drawerTagInput.focus();
-      }
-
       function buildMarkdownBlock(item) {
         const meta = getMeta(item.id);
-        const tagLine = meta.tags.length > 0 ? meta.tags.map((t) => "`#" + t + "`").join(" ") : "无";
         const noteText = meta.note.trim() ? meta.note.trim() : "（待展开提炼）";
         const lines = [
           "### " + item.title,
@@ -4290,7 +3964,6 @@
         }
         lines.push(
           "- **策展状态**：" + (STATUS_LABELS[meta.status] || meta.status) + " (`" + meta.status + "`)",
-          "- **标签**：" + tagLine,
           "- **原链接**：" + item.url
         );
         if (typeof item.summary === "string" && item.summary.trim()) {
@@ -4412,14 +4085,6 @@
           if (e.target === el.spotlightBackdrop) closeSpotlight();
         });
 
-        el.drawerTagAddBtn.addEventListener("click", addTagFromInput);
-        el.drawerTagInput.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            addTagFromInput();
-          }
-        });
-
         el.drawerNoteInput.addEventListener("input", (e) => {
           if (state.activeItemId == null) return;
           updateMeta(state.activeItemId, { note: e.target.value }, { debounceMs: 280 });
@@ -4444,63 +4109,24 @@
         });
 
         const stripExportBtn = document.getElementById("stripExportBtn");
-        if (stripExportBtn) stripExportBtn.addEventListener("click", () => el.exportMdBtn.click());
-
-        el.exportMdBtn.addEventListener("click", () => {
-          const ordered = getFilteredOrderedItems();
-          if (ordered.length === 0) {
-            showToast("当前筛选结果为空");
-            return;
-          }
-          const md =
-            "# Collection 导出（" + ordered.length + " 条）\n\n" +
-            ordered.map((item) => buildMarkdownBlock(item)).join("\n\n");
-          downloadFile("collection_export.md", md, "text/markdown;charset=utf-8");
-        });
-
-        el.exportJsonBtn.addEventListener("click", () => {
-          const ordered = getFilteredOrderedItems();
-          if (ordered.length === 0) {
-            showToast("当前筛选结果为空");
-            return;
-          }
-          const data = ordered.map((item) => {
-            const meta = getMeta(item.id);
-            return Object.assign({}, item, {
-              categoryLabel: CATEGORY_LABELS[item.category] || item.category,
-              status: meta.status,
-              statusLabel: STATUS_LABELS[meta.status] || meta.status,
-              tags: meta.tags,
-              note: meta.note
-            });
+        if (stripExportBtn) {
+          stripExportBtn.addEventListener("click", () => {
+            const ordered = getFilteredOrderedItems();
+            if (ordered.length === 0) {
+              showToast("当前筛选结果为空");
+              return;
+            }
+            const md =
+              "# Collection 导出（" + ordered.length + " 条）\n\n" +
+              ordered.map((item) => buildMarkdownBlock(item)).join("\n\n");
+            downloadFile("collection_export.md", md, "text/markdown;charset=utf-8");
           });
-          downloadFile("collection_export.json", JSON.stringify(data, null, 2), "application/json;charset=utf-8");
-        });
-
-        el.resetLocalBtn.addEventListener("click", () => el.confirmBackdrop.classList.add("open"));
-        el.confirmCancelBtn.addEventListener("click", () => el.confirmBackdrop.classList.remove("open"));
-        el.confirmBackdrop.addEventListener("click", (e) => {
-          if (e.target === el.confirmBackdrop) el.confirmBackdrop.classList.remove("open");
-        });
-
-        el.confirmOkBtn.addEventListener("click", () => {
-          state.curation = {};
-          saveCuration();
-          el.confirmBackdrop.classList.remove("open");
-          if (state.activeItemId != null) {
-            renderSpotlightContent(state.activeItemId);
-            el.drawerNoteInput.value = "";
-          }
-          render();
-          showToast("已重置本地策展标记");
-        });
+        }
 
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
             if (document.querySelector(".dd-wrap.is-open")) {
               closeAllDropdowns();
-            } else if (el.confirmBackdrop.classList.contains("open")) {
-              el.confirmBackdrop.classList.remove("open");
             } else if (e.target === el.searchInput) {
               if (el.searchInput.value) {
                 state.search = "";

@@ -1,15 +1,19 @@
 # Collection
 
-一个零依赖、单文件、单色极简的多平台可视化收藏整理空间（支持抖音 / X / YouTube）。
+一个零依赖、双模式、单色极简的多平台可视化收藏整理空间（支持抖音 / X / YouTube）。
 
-> **English Summary:** A zero-dependency, single-file, monochrome visual bookmark space for curating saved items across Douyin, X, and YouTube. Features linked KPI status cards, a category distribution bar, keyboard-friendly search, 3D-tilted cards, a Spotlight review drawer with tags & notes, local persistence via `localStorage`, and Markdown/JSON export.
+> **English Summary:** A zero-dependency, monochrome visual bookmark space for curating saved items across Douyin, X, and YouTube. Works standalone in a browser (`index.html` + `localStorage`) or as a local-first Bun workspace (`server.ts` + gitignored `data/items.json`) with an optional stdio MCP server (`mcp.ts`).
 
 ## 核心特性
 
-- **单色双主题**：Obsidian Dark 与 Light Paper 高对比切换，卡片右下角配备对应平台的 3D 倾斜浮雕徽章。
-- **闭环联动筛选**：顶部 4 张 MECE 状态卡（`待查看` / `待整理` / `已沉淀` / `已跳过`）与 `主题分布` 柱图及右上角 `共 X 条` 实时联动，跨平台 / 分类 / 形式 / 搜索同步更新。
-- **克制卡片与 Spotlight 抽屉**：卡片正面保持清爽无标签堆叠；点击任意卡片进入 Split-Screen Spotlight 抽屉，可编辑自由标签、切换状态并撰写个人笔记。
-- **本地优先与零依赖**：单个 `index.html` 双击即可运行，无后端、无 CDN 依赖、无遥测；所有状态/标签/笔记仅存浏览器 `localStorage`，支持一键导出 Markdown 与 JSON。
+- **单色双主题**：Obsidian Dark 与 Light Paper 高对比切换，卡片右下角配备对应平台的 3D 倾斜浮雕徽章与柔和角光。
+- **闭环联动筛选**：顶部 4 张 MECE 状态卡（`待查看` / `待整理` / `已沉淀` / `已跳过`）与 `主题分布` 柱图及 `共 X 条` 实时联动，支持跨平台 / 分类 / 形式 / 关键词全文搜索（覆盖标题、摘要与笔记）与顶部一键导出 Markdown。
+- **克制卡片与无冗余弹窗**：卡片正面仅保留核心信息，`已跳过` 自动沉底并柔和弱化；点击卡片打开 Spotlight 弹窗，聚焦 **状态 / 摘要 / 笔记**（无摘要条目自动隐藏摘要区）。
+- **无框摘要与时间戳直跳**：`摘要` 直接展开在大弹窗内统一滚动，不再框套框或嵌套滚动条；YouTube 摘要中的时间戳自动识别为不拆行可点链接，点击直跳原视频对应秒数。
+- **双模式与零依赖**：
+  - **独立单文件模式**：直接双击 `index.html` 即可体验内置 16 条示例数据（状态与笔记保存在浏览器 `localStorage`）。
+  - **本地 Bun 服务模式**：运行 `bun server.ts` 启动本地服务（默认 `http://127.0.0.1:3847`），实时写入已忽略的 `data/items.json`（原子写入，不混入公开仓库）；内置平台内容指纹（`uid`）去重，自动保留已有笔记与状态。
+  - **MCP 接入**：附带零依赖 stdio JSON-RPC MCP 服务 `mcp.ts`，提供增、删、改、查与统计共 6 个工具，便于 AI 助手直接协助整理与落盘笔记。
 
 ## 开源统一数据字典
 
@@ -27,36 +31,30 @@
 | `unread` | `待查看` | 默认收件状态 |
 | `processing` | `待整理` | 已筛选待精读/拆解 |
 | `done` | `已沉淀` | 已完成整理或迁移 |
-| `skipped` | `已跳过` | 过期或暂不处理 |
+| `skipped` | `已跳过` | 过期、重复或暂不处理（自动沉底） |
 
-### 作者发布时间（`publishedAt`）
-- 格式为 ISO 8601 字符串（如 `"2026-12-15T21:53:00+08:00"`）或 `null`。
-- 卡片左下角紧凑显示：当年显示 `MM-DD`，跨年显示 `YYYY-MM-DD`，`null` 时自动省略。
-- Spotlight 详情抽屉显示完整 `发布时间`（`YYYY-MM-DD HH:mm` / `YYYY-MM-DD` / `待补充`）。
-- 支持 `排序: 最新` 按 `publishedAt` 倒序排列，`null` 条目自动排在末尾。
+### 关键可选字段
+- `uid`：平台内容指纹（如 `yt_<id>`、`x_<id>`、`dy_<id>` 或规范化哈希），用于跨链接去重。
+- `publishedAt`：ISO 8601 字符串（如 `"2026-12-15T21:53:00+08:00"` / `"2026-12-15"`）或 `null`。卡片右上显示紧凑日期，弹窗显示完整日期，支持 `排序: 最新`。
+- `summary`：客观摘要纯文本（YouTube 时间戳如 `0:12-1:23` 自动转为直跳原视频链接）。
+- `note`：个人消化笔记。
 
 ## 快速使用
 
-1. 直接用浏览器打开 `index.html` 即可体验内置的 **16 条虚构示例数据**。
-2. 替换为你自己的数据：编辑 `index.html` 中的 `const ITEMS = [...]` 数组，每条包含：
-   ```js
-   {
-     id: 1,
-     platform: "douyin", // "douyin" | "x" | "youtube"
-     title: "标题",
-     author: "作者名",
-     likes: 1200,
-     likesDisplay: "1,200",
-     type: "视频",       // "视频" | "图文"
-     category: "tech",   // "tech" | "cognition" | "life" | "business"
-     defaultStatus: "unread",
-     tags: ["AI", "工具"],
-     timely: false,
-     url: "https://example.com/item",
-     publishedAt: "2026-12-15T21:53:00+08:00" // ISO 8601 字符串或 null（作者发布时间）
-   }
-   ```
-3. 截图预览：欢迎在本地打开 Dark / Light 两种模式后添加自己的 `docs/preview.png`。
+### 方式 1：浏览器直接体验（无需安装）
+直接用浏览器打开 `index.html`，即可体验内置的 **16 条虚构示例数据**。
+
+### 方式 2：本地个人工作台（Bun）
+```bash
+# 启动本地服务（默认 http://127.0.0.1:3847，数据存入 gitignored 的 data/items.json）
+bun server.ts
+
+# 运行本地单元测试（REST CRUD、字典校验、跨链接指纹、MCP JSON-RPC 往返）
+bun test
+```
+
+### 方式 3：作为 MCP 服务接入 AI 助手
+在支持 stdio MCP 的客户端中配置命令为 `bun`、参数为 `["mcp.ts 的路径"]`，即可使用以下工具：`collection_add_items`、`collection_list_items`、`collection_get_item`、`collection_update_item`、`collection_delete_item`、`collection_stats`。
 
 ## License
 
